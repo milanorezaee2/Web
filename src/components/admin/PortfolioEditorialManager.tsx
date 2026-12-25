@@ -214,7 +214,7 @@ export function PortfolioEditorialManager({
 
       {scope === "all" && (
         <>
-      <Accordion title="۰۱ · معرفی آتلیه و پرتره" description="بالانویس، تصویر، متن جایگزین، زیرنویس عکس و تاریخ شروع فعالیت." defaultOpen>
+      <Accordion title="۰۱ · معرفی آتلیه و پرتره" description="پرترهٔ دایره‌ای در ریل معرفی، متن جایگزین، زیرنویس عکس و تاریخ شروع فعالیت." defaultOpen>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">نام لاتین بنیان‌گذار</span><Input dir="ltr" value={profile.latin} onChange={(event) => profilePatch({ latin: event.target.value })} /></label>
           <LocaleField label="عنوان فصل درباره" value={profile.aboutTitle} onChange={(next) => profilePatch({ aboutTitle: next })} />
@@ -225,14 +225,14 @@ export function PortfolioEditorialManager({
           <LocaleField label="زیرنویس پرتره" value={profile.portraitCaption} onChange={(next) => profilePatch({ portraitCaption: next })} multiline />
         </div>
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-white p-3">
-          <div className="h-24 w-20 overflow-hidden rounded-t-[40px] rounded-b-lg bg-background-secondary">
-            <SiteImage src={profile.portraitSrc} alt="" width={120} height={156} className="h-full w-full object-cover" />
+          <div className="h-24 w-24 overflow-hidden rounded-full border border-border bg-background-secondary shadow-[0_0_0_5px_var(--surface),0_0_0_6px_var(--border)]">
+            <SiteImage src={profile.portraitSrc} alt="" width={120} height={120} className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0 flex-1"><p className="text-[11px] font-semibold">تصویر پرترهٔ اصلی</p><p className="mt-1 truncate text-[10px] text-muted" dir="ltr">{profile.portraitSrc}</p><p className="mt-1 text-[9.5px] text-muted">تصویر فعلی صفحه؛ فایل کتابخانه با حذف/جایگزینی از اینجا پاک نمی‌شود.</p></div>
           <button type="button" onClick={() => setMediaTarget("portrait")} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-medium hover:border-accent hover:text-accent"><ImageIcon className="h-3.5 w-3.5" />انتخاب یا آپلود تصویر</button>
           <button type="button" onClick={() => profilePatch({ portraitSrc: DEFAULT_PORTFOLIO_PROFILE.portraitSrc })} className="rounded-md p-2 text-muted hover:bg-background-secondary" title="بازگشت به پرترهٔ پیش‌فرض" aria-label="بازگشت به پرترهٔ پیش‌فرض"><RotateCcw className="h-3.5 w-3.5" /></button>
         </div>
-        <p className="text-[10px] text-muted">نام و سمت مدرس از بخش «معرفی آتلیه و مدرس» در فهرست سکشن‌ها ویرایش می‌شود تا دو منبع متنی موازی ساخته نشود.</p>
+        <p className="text-[10px] text-muted">نام و سمت بنیان‌گذار از بخش «معرفی بنیان‌گذار» در فهرست سکشن‌ها ویرایش می‌شود تا دو منبع متنی موازی ساخته نشود.</p>
       </Accordion>
 
       <Accordion title="۰۲ · بیانیه و متن معرفی" description="جملهٔ بیانیه، پاراگراف‌های زندگی‌نامه و نقل‌قول شخصی؛ افزودن، حذف و جابه‌جایی ردیف‌ها.">
@@ -256,7 +256,7 @@ export function PortfolioEditorialManager({
         </div>
       </Accordion>
 
-      <Accordion title="۰۳ · حاشیه‌نویسی‌ها و آمار" description="یادداشت‌های کنار متن و شمارنده‌های فعلی صفحه؛ همهٔ ردیف‌ها قابل ویرایش، مرتب‌سازی و حذف‌اند.">
+      <Accordion title="۰۳ · حاشیه‌نویسی‌ها و آمار" description="یادداشت‌های میدانی زیر ستون «درباره» و شمارنده‌های ریل معرفی؛ همهٔ ردیف‌ها قابل ویرایش، مرتب‌سازی و حذف‌اند.">
         <EditableList
           title="یادداشت‌های حاشیه‌ای"
           rows={profile.sideNotes}
@@ -304,7 +304,7 @@ export function PortfolioEditorialManager({
       )}
 
       {scope === "all" && (
-      <Accordion title="۰۵ · پل آکادمی، همکاری و نوار چسبان" description="متن و پیوند بخش‌های پایانی پورتفولیو؛ کارت‌های آموزشی از مدیر آکادمی می‌آیند.">
+      <Accordion title="۰۵ · پل آکادمی، همکاری و نوار چسبان" description="متن و پیوند بخش‌های پایانی پورتفولیو؛ پل آکادمی در ریل معرفی می‌نشیند و کارت‌های آموزشی از مدیر آکادمی می‌آیند.">
         <div className="grid gap-3 sm:grid-cols-2">
           <LocaleField label="عنوان پل آکادمی" value={profile.academyBridge.label} onChange={(next) => profilePatch({ academyBridge: { ...profile.academyBridge, label: next } })} />
           <LocaleField label="متن پل آکادمی" value={profile.academyBridge.note} onChange={(next) => profilePatch({ academyBridge: { ...profile.academyBridge, note: next } })} multiline />
@@ -355,7 +355,10 @@ export function PortfolioEditorialManager({
           <label className="block space-y-1"><span className="text-[10.5px] font-medium text-foreground-secondary">متن نمایشی لوگوتایپ فوتر</span><div className="flex items-center gap-2"><Input value={footer.wordmark} onChange={(event) => footerPatch({ wordmark: event.target.value })} placeholder="Rosy Atelier" /><button type="button" onClick={() => footerPatch({ wordmark: DEFAULT_FOOTER_CONTENT.wordmark })} className="rounded-md border border-border px-2 py-2 text-[9px] text-muted">بازنشانی</button></div><p className="text-[9.5px] text-muted">این متن در پیش‌نمایش زنده به حروف لوگوموشن تبدیل می‌شود؛ واژهٔ اول نام اصلی و ادامهٔ متن پسوند برند است.</p></label>
         </div>
         <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-white p-3">
-          <div className="flex h-14 min-w-[170px] items-center justify-center rounded-md bg-[#0d1512] px-3"><Logo motion tone="photo" name={footerLogoWords.name} studio={footerLogoWords.studio} ariaLabel={footer.wordmark} className="text-[17px]" /></div>
+          <div className="header-logo-frame relative flex h-14 min-w-[170px] items-center justify-center rounded-md bg-[#0d1512] px-3">
+            <div className="header-logo-pill" />
+            <Logo motion tone="photo" name={footerLogoWords.name} studio={footerLogoWords.studio} ariaLabel={footer.wordmark} className="text-[17px]" />
+          </div>
           <div className="min-w-0 flex-1"><p className="text-[11px] font-semibold">پیش‌نمایش زندهٔ لوگوموشن فوتر</p><p className="mt-1 text-[10px] text-muted">R بزرگ‌تر در مرکز قاب می‌آید، پس از یک ثانیه مکث به جایگاهش می‌رود و حروف نام یکی‌یکی ظاهر می‌شوند؛ هر ۱۰ ثانیه تکرار می‌شود.</p><p className="mt-1 truncate text-[10px] text-muted" dir="ltr">فایل لوگوی انتخاب‌شده: {footer.logoSrc || "هیچ‌کدام"}</p>{footer.logoSrc && footer.logoSrc !== DEFAULT_FOOTER_CONTENT.logoSrc && <SiteImage src={footer.logoSrc} alt="پیش‌نمایش فایل انتخاب‌شده" width={120} height={32} className="mt-2 max-h-8 max-w-[120px] rounded bg-[#0d1512] object-contain" />}</div>
           <button type="button" onClick={() => setMediaTarget("footer-logo")} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-medium hover:border-accent hover:text-accent"><ImageIcon className="h-3.5 w-3.5" />افزودن یا جایگزینی لوگو</button>
           <button type="button" disabled={!footer.logoSrc} onClick={() => footerPatch({ logoSrc: "" })} className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-[10px] text-red-600 hover:bg-red-50 disabled:opacity-40" title="حذف لوگو از فوتر" aria-label="حذف لوگو از فوتر"><Trash2 className="h-3.5 w-3.5" />حذف</button>

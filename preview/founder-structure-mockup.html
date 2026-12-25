@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موکاپ — ساختار جدید سکشن معرفی بنیان‌گذار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf6ef;
+    --surface:#fffdf8;
+    --ink:#14211c;
+    --ink-2:#3d4a44;
+    --muted:#8b949d;
+    --accent:#0e5b52;
+    --accent-soft:#8fd0c4;
+    --gold:#b68d54;
+    --gold-soft:#e4cba4;
+    --line:rgba(20,33,28,.14);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --fa:"Vazirmatn",Tahoma,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--fa);line-height:1.9;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ---------- shared ornaments ---------- */
+  .rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;position:relative}
+  .rail::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(to left,transparent,rgba(182,141,84,.45),transparent)}
+  .pill{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(201,162,94,.4);background:rgba(255,253,248,.95);border-radius:999px;padding:7px 16px;box-shadow:0 12px 28px -18px rgba(13,21,18,.28),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(8px)}
+  .pill .dia{position:relative;width:10px;height:10px;flex:none}
+  .pill .dia::before{content:"";position:absolute;inset:0;border:1px solid rgba(182,141,84,.8);border-radius:2px;transform:rotate(45deg);background:rgba(228,203,164,.35)}
+  .pill .dia::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%) rotate(45deg);background:var(--gold)}
+  .pill .hair{width:24px;height:1px;background:linear-gradient(to left,var(--accent),rgba(201,162,94,.8))}
+  .pill .label{color:var(--accent);font-size:15px;font-weight:600}
+  .rail-side{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.2em}
+  .rail-side .n{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,94,.45);background:rgba(228,203,164,.25);border-radius:999px;padding:4px 12px;font-weight:600;color:#8f6a32;font-size:12px}
+  .rail-side .n i{width:6px;height:6px;transform:rotate(45deg);background:var(--gold);display:inline-block}
+
+  .chapter{margin-top:34px}
+  .ghost-num{position:absolute;top:-8px;inset-inline-start:-24px;font-family:var(--serif);font-size:170px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(15,109,97,.2);user-select:none;pointer-events:none;display:none}
+  @media(min-width:1100px){.ghost-num{display:block}}
+
+  /* ---------- the dossier grid ---------- */
+  .dossier{display:grid;gap:56px;padding:56px 0 90px}
+  @media(min-width:1024px){
+    .dossier{grid-template-columns:330px minmax(0,1fr);gap:72px;align-items:start}
+    .rail-col{position:sticky;top:110px}
+  }
+
+  /* ---------- identity rail ---------- */
+  /* matted print: slim frame + inner hairline + offset caption tab */
+  .portrait{position:relative;aspect-ratio:3/4;border:1px solid rgba(182,141,84,.55);background:var(--surface);padding:14px;box-shadow:0 30px 60px -34px rgba(13,21,18,.4),inset 0 0 0 1px rgba(255,255,255,.6)}
+  .portrait::before{content:"";position:absolute;inset:6px;border:1px solid rgba(182,141,84,.35);pointer-events:none}
+  .portrait::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:26px;width:1px;background:linear-gradient(rgba(182,141,84,.5),rgba(182,141,84,.12))}
+  .portrait .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#e9e2d5}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .since{position:absolute;bottom:-1px;inset-inline-end:-1px;background:var(--accent);color:#fff;border-radius:0 0 0 14px;padding:9px 16px;font-size:12.5px;font-weight:600;box-shadow:0 10px 24px -10px rgba(14,91,82,.6);white-space:nowrap}
+  .cap{margin-top:12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .cap::before{content:"";width:20px;height:1px;background:var(--line)}
+  .id-name{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,3vw,2.9rem);line-height:1.25;margin-top:26px}
+  .id-role{margin-top:10px;color:var(--ink-2);font-size:14.5px;line-height:1.9}
+  .id-latin{margin-top:4px;direction:ltr;text-align:start;font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .id-stats{margin-top:26px;border-top:1px solid var(--ink)}
+  .id-stats .st{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .id-stats .num{font-family:var(--serif);font-size:clamp(1.6rem,2.2vw,2.1rem);color:var(--accent);font-weight:600;line-height:1.1}
+  .id-stats .lbl{font-size:12px;color:var(--muted);text-align:end}
+  .id-bridge{margin-top:26px;border-radius:18px;background:linear-gradient(135deg,#0e5b52,#0a423c);color:#fff;padding:20px 22px}
+  .id-bridge .t{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+  .id-bridge p{margin-top:8px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.85)}
+  .id-bridge a{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;background:#fff;color:var(--accent);border-radius:999px;padding:8px 18px;font-size:12.5px;font-weight:600;text-decoration:none}
+
+  /* ---------- main column ---------- */
+  .main-col > section + section{margin-top:8px}
+
+  /* manifesto plate */
+  .manifesto{position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:22px;
+    background-image:radial-gradient(55% 75% at 78% 25%,rgba(143,208,196,.18),rgba(143,208,196,0) 70%),linear-gradient(135deg,#0e5b52,#0a423c 55%,#062b28)}
+  .manifesto::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6 66 36 36 66 6 36Z' fill='none' stroke='%238fd0c4' stroke-opacity='0.18'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%238fd0c4' fill-opacity='0.18'/%3E%3C/svg%3E")}
+  .manifesto-in{position:relative;padding:64px 40px;text-align:center;max-width:760px;margin:0 auto}
+  .qmark{display:block;font-family:var(--serif);font-size:72px;line-height:.5;color:var(--accent-soft)}
+  .manifesto blockquote{margin-top:26px;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.9;font-weight:500}
+  .manifesto figcaption{margin-top:22px;font-size:12px;color:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;gap:12px}
+  .manifesto figcaption::before,.manifesto figcaption::after{content:"";width:24px;height:1px;background:rgba(255,255,255,.35)}
+
+  /* about chapter */
+  .about-body{position:relative;margin-top:30px}
+  .lead{font-size:clamp(1.1rem,1.4vw,1.25rem);line-height:2.1;text-align:justify}
+  .drop{float:inline-start;margin-inline-end:12px;margin-top:6px;font-family:var(--serif);font-size:clamp(2.2rem,3vw,3rem);line-height:1;color:var(--accent);font-weight:600}
+  .para{margin-top:22px;font-size:15.5px;line-height:2.1;text-align:justify;color:var(--ink-2)}
+  .voice{margin-top:26px;border-inline-start:2px solid var(--accent);padding-inline-start:22px}
+  .voice blockquote{font-size:16px;line-height:2;text-align:justify}
+  .voice figcaption{margin-top:12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .voice figcaption::before{content:"";width:20px;height:1px;background:rgba(182,141,84,.5)}
+  .ctas{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-line{border-color:var(--line);color:var(--ink)}
+  .btn-ghost{color:var(--accent);padding-inline:8px}
+
+  .notes{margin-top:34px;border-top:1px solid var(--line)}
+  .notes>div{display:flex;gap:18px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0}
+  .notes .k{flex:none;width:88px;font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .notes .v{font-size:13px;line-height:1.9;color:var(--ink-2)}
+
+  /* timeline — two by two inside the main column */
+  .path-grid{position:relative;margin-top:30px;display:grid;gap:26px}
+  @media(min-width:720px){.path-grid{grid-template-columns:1fr 1fr;column-gap:40px}}
+  .path-grid::before{content:"";position:absolute;top:9px;inset-inline:0;height:1px;background:var(--line)}
+  .mile{position:relative;padding-top:26px}
+  .mile::before{content:"";position:absolute;top:3px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+  .mile .per{font-family:var(--serif);font-size:26px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(19,41,59,.5)}
+  .mile .idx{font-size:11px;color:var(--accent);margin-top:8px;letter-spacing:.1em}
+  .mile h4{font-size:16px;font-weight:700;margin-top:8px}
+  .mile p{margin-top:8px;font-size:13px;line-height:1.95;color:var(--ink-2);text-align:justify}
+
+  /* facts */
+  .facts{margin-top:34px;display:grid;gap:0 48px}
+  @media(min-width:720px){.facts{grid-template-columns:1fr 1fr}}
+  .fact{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding:14px 0}
+  .fact dt{font-size:12px;color:var(--muted)}
+  .fact dd{font-size:13.5px;font-weight:600}
+
+  .end-cap{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .end-cap b{color:var(--ink-2);font-weight:600}
+
+  @media(max-width:1023px){
+    .rail-col{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center}
+    .portrait{max-width:280px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 18px}
+    .rail-col{grid-template-columns:1fr}
+    .notes>div{flex-direction:column;gap:4px}
+    .manifesto-in{padding:48px 24px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ THE DOSSIER ============ -->
+  <div class="dossier">
+
+    <!-- ===== sticky identity rail ===== -->
+    <aside class="rail-col">
+      <div class="rail">
+        <div class="pill"><span class="dia"></span><span class="hair"></span><span class="label">معرفی بنیان‌گذار</span></div>
+        <div class="rail-side"><span class="n"><i></i>۰۱</span></div>
+      </div>
+
+      <div class="portrait">
+        <div class="ph">
+          <img src="../public/images/portraits/razieh-founder.jpg" alt="پرترهٔ راضیه خیری‌پور، بنیان‌گذار آتلیه رزی">
+        </div>
+        <span class="since">از سال ۱۳۸۸</span>
+      </div>
+      <p class="cap">راضیه خیری‌پور — بنیان‌گذار آتلیه رزی، تهران</p>
+
+      <h2 class="id-name">راضیه<br>خیری‌پور</h2>
+      <p class="id-latin">Razieh Kheiripour</p>
+      <p class="id-role">طراح پترن، کاغذدیواری، پارچه و پرده · استادیار هنرهای تزئینی</p>
+
+      <!-- stats move INTO the rail -->
+      <div class="id-stats">
+        <div class="st"><span class="num">+۱۵</span><span class="lbl">سال تجربه‌ی طراحی</span></div>
+        <div class="st"><span class="num">+۲۰۰</span><span class="lbl">پترن و طرح خلق‌شده</span></div>
+        <div class="st"><span class="num">۱۲</span><span class="lbl">نمایشگاه داخلی و بین‌المللی</span></div>
+        <div class="st"><span class="num">۱۲۰۰+</span><span class="lbl">دانشجو و همراه آکادمی</span></div>
+      </div>
+
+      <!-- academy bridge pinned in the rail -->
+      <div class="id-bridge">
+        <p class="t">یادگیری با راضیه — آکادمی آتلیه رزی</p>
+        <p>درس‌ها، کارگاه‌ها و جلسه‌های زندهٔ طراحی پترن، مستقیماً از تجربهٔ کارگاه و کلاسِ او.</p>
+        <a href="#">مشاهدهٔ دوره‌ها</a>
+      </div>
+    </aside>
+
+    <!-- ===== scrolling dossier body ===== -->
+    <div class="main-col">
+
+      <!-- pull quote as an inset plate -->
+      <section class="manifesto">
+        <div class="manifesto-in">
+          <figure>
+            <span class="qmark">”</span>
+            <blockquote>«نقش‌مایه وقتی زنده است که بی‌درز تکرار شود؛ از اسکچ روی کاغذ تا دیوار.»</blockquote>
+            <figcaption>راضیه خیری‌پور</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ۰۱ درباره -->
+      <section class="about-body">
+        <span class="ghost-num" aria-hidden>۰۱</span>
+        <div class="rail">
+          <div class="pill"><span class="dia"></span><span class="hair"></span><span class="label">درباره</span></div>
+          <div class="rail-side"><span>About</span><span class="n"><i></i>۰۱</span></div>
+        </div>
+
+        <p class="lead"><span class="drop">ر</span>اضیه خیری‌پور طراح پترن، کاغذدیواری، پارچه و پرده است؛ پانزده سال در فاصلهٔ میان پژوهش و آموزش دانشگاهی هنرهای تزئینی و طراحیِ کاربردی برای دیوار، پارچه و فضا کار کرده است — از نقش‌مایهٔ ایرانی تا کف کارگاه‌های تولید امروز.</p>
+        <p class="para">روش او تکنیک‌محور است: طراحی و اسکچ دستی، رنگ‌آمیزی با گواش و آبرنگ، دیجیتال‌سازی و ساخت تکرار هندسی، و اصلاح رنگ بر اساس روش تولید. خروجی نهایی برای او یک تصویر قشنگ نیست؛ محصولی قابل تولید است که باید هم روی دیوار درست بنشیند و هم در کارگاه قابل تکرار باشد.</p>
+
+        <figure class="voice">
+          <blockquote>«من طراحی را با نقش شروع کردم، نه با تصویر؛ با بوته‌جقه و اسلیمی روی حاشیهٔ دفترها. امروز همان خط را تا فایلِ بی‌درزِ چاپ و دیوارِ خانه‌ها دنبال می‌کنم — و هر طرحی که از استودیو بیرون می‌رود، باید هم دیوار را بسازد و هم در تولید زنده بماند.»</blockquote>
+          <figcaption>راضیه خیری‌پور · از زبان خودش</figcaption>
+        </figure>
+
+        <p class="para">تدریس و پژوهش بخش جدانشدنی کار اوست؛ همان تجربه‌ای که امروز در آکادمی آتلیه رزی به‌شکل درس، کارگاه و جلسهٔ زنده در اختیار طراحان جوان‌تر قرار می‌گیرد.</p>
+
+        <div class="ctas">
+          <a class="btn btn-solid" href="#">آثار و پروژه‌های اجراشده</a>
+          <a class="btn btn-line" href="#">شروع همکاری و سفارش</a>
+          <a class="btn btn-ghost" href="#">یادگیری در آکادمی ←</a>
+        </div>
+
+        <div class="notes">
+          <div><span class="k">Field</span><span class="v">پترن · کاغذدیواری · پارچه · پرده · نقوش سنتی</span></div>
+          <div><span class="k">Method</span><span class="v">اسکچ دستی، گواش و آبرنگ، دیجیتال‌سازی و ساخت تکرار برای تولید</span></div>
+          <div><span class="k">Practice</span><span class="v">استادیار گروه هنرهای تزئینی · تدریس و پژوهش نقش ایرانی</span></div>
+          <div><span class="k">Studio</span><span class="v">آتلیه رزی، تهران — مارکت‌پلیس، فروشگاه، گالری و آکادمی</span></div>
+        </div>
+      </section>
+
+      <!-- ۰۲ مسیر -->
+      <section>
+        <span class="ghost-num" aria-hidden>۰۲</span>
+        <div class="rail">
+          <div class="pill"><span class="dia"></span><span class="hair"></span><span class="label">مسیر حرفه‌ای</span></div>
+          <div class="rail-side"><span>Path</span><span class="n"><i></i>۰۲</span></div>
+        </div>
+        <div class="path-grid">
+          <div class="mile">
+            <p class="per">۱۳۸۸ · ۲۰۰۹</p>
+            <p class="idx">۰۱</p>
+            <h4>آغاز فعالیت حرفه‌ای</h4>
+            <p>شروع کار مستقل در طراحی پترن و سطح؛ سالی که استودیوی شخصی با نام R.K شکل گرفت و نخستین مجموعه‌های نقش‌مایه‌محور طراحی شدند.</p>
+          </div>
+          <div class="mile">
+            <p class="per">۱۳۹۰ تا امروز</p>
+            <p class="idx">۰۲</p>
+            <h4>تدریس و پژوهش دانشگاهی</h4>
+            <p>آموزش طراحی پترن و منسوجات در گروه هنرهای تزئینی، و پژوهش در بازخوانی نقوش ایرانی برای تولید معاصر.</p>
+          </div>
+          <div class="mile">
+            <p class="per">۱۴۰۲ · ۲۰۲۳</p>
+            <p class="idx">۰۳</p>
+            <h4>تأسیس آتلیه رزی</h4>
+            <p>راه‌اندازی اکوسیستمی از مارکت‌پلیس پترن، فروشگاه محصولات اختصاصی، گالری پورتفولیو و آکادمی — با این ایده که پترن‌های خوب باید راهی مستقیم به دیوار و پارچه داشته باشند.</p>
+          </div>
+          <div class="mile">
+            <p class="per">امروز</p>
+            <p class="idx">۰۴</p>
+            <h4>آتلیه، آکادمی و همکاری با صنعت</h4>
+            <p>همکاری با معماران، برندهای دکوراسیون و مجموعه‌های مهمان‌نوازی؛ پذیرش سفارش سازمانی، تولید سفارشی و برگزاری کارگاه و جلسه‌ی زنده.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ۰۳ در یک نگاه -->
+      <section>
+        <span class="ghost-num" aria-hidden>۰۳</span>
+        <div class="rail">
+          <div class="pill"><span class="dia"></span><span class="hair"></span><span class="label">در یک نگاه</span></div>
+          <div class="rail-side"><span>Facts</span><span class="n"><i></i>۰۳</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>جایگاه دانشگاهی</dt><dd>استادیار گروه هنرهای تزئینی</dd></div>
+          <div class="fact"><dt>حوزه‌ی کار</dt><dd>پترن · کاغذدیواری · پارچه · پرده</dd></div>
+          <div class="fact"><dt>نحوه‌ی همکاری</dt><dd>حضوری (تهران) · آنلاین · سازمانی</dd></div>
+          <div class="fact"><dt>مستقر در</dt><dd>تهران، ایران</dd></div>
+        </dl>
+      </section>
+
+      <div class="end-cap">
+        <span><b>Razieh Kheiripour</b> — Founder of Rosie Atelier</span>
+        <span dir="ltr" style="font-family:var(--serif);letter-spacing:.18em">ATELIER ROSIE · EST. ۱۳۸۸</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

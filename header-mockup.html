@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Header — Structural Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0d1512; --ink2:#0a100e; --paper:#f5efe1; --paper2:#efe6d3;
+    --gold:#e4cba4; --gold2:#b68d54; --teal:#8fd0c4;
+    --green:#0f6d61; --green2:#128275;
+    --line:rgba(13,21,18,.12); --line-gold:rgba(182,141,84,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+  .serif{font-family:'Playfair Display','Vazirmatn',serif}
+
+  /* ── variant switcher ─────────────────────────── */
+  .switcher{position:fixed;top:14px;inset-inline-start:14px;z-index:90;display:flex;gap:6px;
+    background:rgba(13,21,18,.88);border:1px solid rgba(228,203,164,.35);border-radius:999px;
+    padding:5px;backdrop-filter:blur(12px);box-shadow:0 16px 40px -18px rgba(0,0,0,.8)}
+  .switcher button{appearance:none;border:0;background:transparent;color:#cbbfa4;font:600 12px 'Vazirmatn';
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:.25s;white-space:nowrap}
+  .switcher button.on{background:var(--gold);color:var(--ink)}
+  .note{position:fixed;bottom:14px;inset-inline-start:14px;z-index:90;max-width:560px;
+    background:rgba(13,21,18,.9);border:1px solid rgba(228,203,164,.35);border-radius:14px;
+    padding:12px 16px;font-size:12px;line-height:1.8;color:#cbbfa4;backdrop-filter:blur(12px)}
+  .note b{color:var(--gold)}
+  .note .v{display:none}
+  .note .v.on{display:block}
+
+  .variant{display:none;min-height:260vh}
+  .variant.on{display:block}
+
+  /* fake hero under each header */
+  .hero{height:78vh;position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(143,208,196,.35), transparent 60%),
+      radial-gradient(900px 500px at 15% 110%, rgba(182,141,84,.28), transparent 60%),
+      linear-gradient(160deg,#10201b 0%,#0d1512 55%,#131a15 100%)}
+  .hero::after{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(228,203,164,.10) 1px, transparent 1px);
+    background-size:26px 26px;opacity:.5}
+  .hero .h-in{position:absolute;inset-inline:0;bottom:0;padding:0 5vw 8vh;color:var(--paper)}
+  .hero .h-in .kicker{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  .hero .h-in h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(34px,5vw,64px);
+    line-height:1.15;max-width:720px}
+  .hero .h-in h1 em{color:var(--gold);font-style:italic}
+  .hero .h-in p{margin-top:18px;color:rgba(245,239,225,.65);max-width:460px;font-size:14px;line-height:1.9}
+  .body{padding:90px 5vw;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1200px;margin:0 auto}
+  .card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fffdf6}
+  .card h3{font-size:15px;margin-bottom:10px}
+  .card p{font-size:12.5px;color:#6b6353;line-height:1.9}
+  .foot{padding:60px 5vw;text-align:center;color:#8a7f66;font-size:12px;border-top:1px solid var(--line)}
+
+  /* ═══ shared atoms ═══ */
+  .logo{display:inline-flex;align-items:baseline;gap:.4em;text-decoration:none;color:inherit}
+  .logo .n{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;letter-spacing:.03em}
+  .logo .s{font-size:10px;letter-spacing:.42em;text-transform:uppercase;opacity:.75}
+  .logo .dia{display:inline-block;width:7px;height:7px;background:var(--gold2);transform:rotate(45deg);border-radius:1.5px;
+    box-shadow:0 0 8px rgba(182,141,84,.5);align-self:center}
+
+  .pill-nav{display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:4px}
+  .plink{position:relative;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;
+    font-size:13px;font-weight:600;color:inherit;text-decoration:none;transition:.25s;white-space:nowrap}
+  .plink .dot{width:5px;height:5px;background:currentColor;opacity:.4;transform:rotate(45deg);border-radius:1px;transition:.25s}
+  .plink.on{background:linear-gradient(180deg,var(--green2),var(--green));color:#fff;
+    box-shadow:0 8px 18px -8px rgba(15,109,97,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+  .plink.on .dot{background:var(--gold);opacity:1;box-shadow:0 0 8px rgba(228,203,164,.95)}
+  .plink:not(.on):hover{background:rgba(182,141,84,.14)}
+  .plink:not(.on):hover .dot{background:var(--gold2);opacity:1}
+
+  .btn-login{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;
+    font-size:13px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:.25s;white-space:nowrap}
+  .btn-login.solid{background:var(--green);color:#fff;border-color:rgba(15,109,97,.4);
+    box-shadow:0 10px 22px -10px rgba(15,109,97,.65),inset 0 1px 0 rgba(255,255,255,.18)}
+  .btn-login.solid:hover{background:var(--green2)}
+  .btn-login.ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.4)}
+  .btn-login.ghost:hover{border-color:var(--line-gold);background:#fff}
+  .menu-btn{display:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);
+    align-items:center;justify-content:center;background:transparent;color:inherit;cursor:pointer}
+  .burger{width:18px;height:14px;position:relative}
+  .burger i{position:absolute;inset-inline:0;height:1.5px;background:currentColor;border-radius:2px;transition:.25s}
+  .burger i:first-child{top:0}.burger i:last-child{bottom:0}
+
+  .announce{height:34px;display:flex;align-items:center;justify-content:center;gap:10px;
+    font-size:11.5px;letter-spacing:.02em;background:var(--ink);color:var(--gold)}
+  .announce .tag{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;border:1px solid rgba(228,203,164,.5);
+    padding:2px 8px;border-radius:999px;color:var(--gold)}
+
+  /* ══════════════════════════════════════════════
+     V0 — CURRENT (baseline, simplified)
+     pill logo + floating glass pill nav + ghost buttons
+     ══════════════════════════════════════════════ */
+  #v0 .site-head{position:fixed;top:0;inset-inline:0;z-index:50}
+  #v0 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    height:72px;padding:0 4vw;transition:height .3s}
+  #v0.scrolled .bar{height:56px}
+  #v0 .navwrap{border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(14px);
+    box-shadow:0 12px 28px -16px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.9)}
+  #v0 .over .bar{background:linear-gradient(180deg,rgba(10,13,19,.45),rgba(10,13,19,.15));color:#fff}
+  #v0 .over .navwrap{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
+  #v0 .over .plink:not(.on){color:#fff}
+  #v0 .over .plink:not(.on):hover{background:rgba(255,255,255,.15)}
+  #v0 .over .btn-login.ghost{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.15)}
+  #v0.scrolled .bar{background:rgba(245,239,225,.85);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);color:var(--ink)}
+  #v0 .sp{height:72px}
+
+  /* ══════════════════════════════════════════════
+     V1 — EDITORIAL (recommended)
+     hairline bar, text links with gold index ticks,
+     single jade CTA. quiet, confident, magazine-like.
+     ══════════════════════════════════════════════ */
+  #v1 .site-head{position:fixed;top:0;inset-inline:0;z-index:50}
+  #v1 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    height:76px;padding:0 4vw;transition:.3s}
+  #v1 .bar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-gold) 20%,var(--line-gold) 80%,transparent);
+    opacity:0;transition:.3s}
+  #v1.scrolled .bar{height:60px;background:rgba(245,239,225,.92);backdrop-filter:blur(14px)}
+  #v1.scrolled .bar::after{opacity:1}
+  #v1 .over .bar{color:#fff}
+  #v1 .over .bar::after{background:linear-gradient(90deg,transparent,rgba(228,203,164,.4) 20%,rgba(228,203,164,.4) 80%,transparent);opacity:.9}
+  #v1 .nav{display:flex;align-items:center;gap:6px}
+  #v1 .plink{padding:10px 14px;font-size:13.5px;font-weight:500;gap:0}
+  #v1 .plink::before{content:attr(data-i);font-family:'Playfair Display',serif;font-size:10px;
+    color:var(--gold2);opacity:.7;margin-inline-end:8px;letter-spacing:.05em;transition:.25s}
+  #v1 .plink.on{background:transparent;color:var(--green2);box-shadow:none;font-weight:600}
+  #v1 .plink.on::before{color:var(--gold2);opacity:1}
+  #v1 .over .plink.on{color:var(--gold)}
+  #v1 .plink::after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;border-radius:2px;
+    background:var(--gold2);transform:scaleX(0);transition:transform .3s;transform-origin:center}
+  #v1 .plink.on::after,#v1 .plink:hover::after{transform:scaleX(1)}
+  #v1 .plink:hover{background:transparent;transform:none}
+  #v1 .plink:hover::before{opacity:1}
+  #v1 .btn-login.ghost{border-color:currentColor;opacity:.85}
+  #v1 .sp{height:76px}
+  #v1.scrolled .sp{height:60px}
+
+  /* ══════════════════════════════════════════════
+     V2 — FLOATING CAPSULE
+     detached rounded bar, segmented nav control,
+     circular avatar/login. modern SaaS feel.
+     ══════════════════════════════════════════════ */
+  #v2 .site-head{position:fixed;top:14px;inset-inline:0;z-index:50;padding:0 3vw}
+  #v2 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    height:64px;padding:0 8px 0 20px;border-radius:999px;
+    background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);
+    backdrop-filter:blur(18px);box-shadow:0 18px 40px -20px rgba(13,21,18,.35),
+    inset 0 1px 0 rgba(255,255,255,.9);transition:.3s}
+  #v2.scrolled .bar{background:rgba(245,239,225,.9);box-shadow:0 14px 34px -18px rgba(13,21,18,.3)}
+  #v2 .navwrap{border-radius:999px;background:rgba(13,21,18,.05);padding:3px;border:1px solid var(--line)}
+  #v2 .plink.on{box-shadow:0 4px 12px -4px rgba(13,21,18,.3)}
+  #v2 .btn-login.solid{border-radius:999px;height:38px;padding:0 16px}
+  #v2 .sp{height:92px}
+
+  /* ══════════════════════════════════════════════
+     V3 — MAGAZINE DOUBLE-BAR
+     slim top utility strip (announcement) + main row
+     with big serif wordmark and index-style nav.
+     ══════════════════════════════════════════════ */
+  #v3 .site-head{position:fixed;top:0;inset-inline:0;z-index:50}
+  #v3 .topstrip{height:36px;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--ink);color:var(--gold);font-size:11.5px;transition:.3s}
+  #v3.scrolled .topstrip{height:0;overflow:hidden;opacity:0}
+  #v3 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    height:68px;padding:0 4vw;background:rgba(245,239,225,.9);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);transition:.3s}
+  #v3.scrolled .bar{height:56px}
+  #v3 .over .bar{background:linear-gradient(180deg,rgba(10,13,19,.4),rgba(10,13,19,.12));
+    border-bottom-color:transparent;color:#fff}
+  #v3 .over .topstrip{background:rgba(10,13,19,.5)}
+  #v3 .logo .n{font-size:26px}
+  #v3 .nav{display:flex;align-items:stretch;gap:0}
+  #v3 .plink{padding:0 18px;font-size:13px;font-weight:500;border-inline-end:1px solid var(--line)}
+  #v3 .plink:last-child{border-inline-end:0}
+  #v3 .plink.on{background:var(--ink);color:var(--gold);font-weight:600}
+  #v3 .plink.on::before{display:none}
+  #v3 .over .plink{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+  #v3 .over .plink.on{background:var(--gold);color:var(--ink)}
+  #v3 .plink .dot{display:none}
+  #v3 .sp{height:104px}
+  #v3.scrolled .sp{height:92px}
+
+  /* scroll spy states */
+  .plink.on{position:relative}
+
+  @media (max-width:860px){
+    .nav,.btn-login{display:none!important}
+    .menu-btn{display:inline-flex}
+    .body{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="switcher" id="switcher">
+  <button data-v="v0" class="on">V0 فعلی</button>
+  <button data-v="v1">V1 تحریریه‌ای</button>
+  <button data-v="v2">V2 کپسول شناور</button>
+  <button data-v="v3">V3 دوبار مجله‌ای</button>
+</div>
+
+<div class="note">
+  <div class="v on"><b>V0 — هدر فعلی:</b> همه‌چیز «کپسول» است: لوگو، نویگیشن و دکمه‌ها همه pill با blur. ساختار شلوغ و competition بین المان‌ها. پیشنهاد: کاهش capsuleها و ایجاد یک سلسله‌مراتب واضح.</div>
+  <div class="v"><b>V1 — تحریریه‌ای (پیشنهاد اصلی):</b> یک نوار تمیز با hairline. لینک‌ها متن ساده با شماره‌ی کوچک Playfair و underline طلایی. فقط یک CTA سبز. حس «مجله‌ی استودیو» — مناسب برند Rosy Atelier.</div>
+  <div class="v"><b>V2 — کپسول شناور:</b> نوار مستقل و گرد با فاصله از لبه‌ها، نویگیشن به‌صورت segmented control. مدرن و SaaS‌گونه؛ برای حس «اپلیکیشن» بهتر از «آتلیه» است.</div>
+  <div class="v"><b>V3 — دوبار مجله‌ای:</b> نوار نازک اعلان + ردیف اصلی با wordmark بزرگ serif و لینک‌های جداسازی‌شده با خط. حالت اسکرول‌شده نوار اعلان را جمع می‌کند — استفاده از فضای عمودی را دو برابر می‌کند.</div>
+</div>
+
+<!-- ═══ V0 CURRENT ═══ -->
+<section class="variant on" id="v0">
+  <div class="site-head">
+    <div class="announce" style="display:none"></div>
+    <div class="bar">
+      <a class="logo" href="#"><span class="dia"></span><span class="n serif">Rosy</span><span class="s">Atelier</span></a>
+      <div class="navwrap pill-nav">
+        <a class="plink on" href="#"><span class="dot"></span>پورتفولیو</a>
+        <a class="plink" href="#"><span class="dot"></span>آکادمی</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn-login ghost" href="#">ورود</a>
+        <button class="menu-btn"><span class="burger"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="hero"><div class="h-in">
+    <div class="kicker">Portfolio · Atelier</div>
+    <h1>طراحی‌هایی که <em>روایت می‌شوند</em></h1>
+    <p>مجموعه‌ی آثار استودیو روزی آتلیه — از هویت بصری تا تجربه‌ی کاربری.</p>
+  </div></div>
+  <div class="body">
+    <div class="card"><h3>تایپوگرافی</h3><p>Vazirmatn برای متن و Playfair Display برای تیترها — دو فونت، دو نقش کاملاً مشخص.</p></div>
+    <div class="card"><h3>پالت</h3><p>مشکی جوهری، کرم دست‌ساز و طلایی مات روی سبز یشمی — پالت گرم و گالری‌گونه.</p></div>
+    <div class="card"><h3>ریتم</h3><p>هدر باید مثل یک صفحه‌ی مجله عمل کند: سکوت، خط، و یک نقطه‌ی تأکید.</p></div>
+  </div>
+  <div class="foot">Header Mockup — scroll کنید تا حالت فشرده دیده شود</div>
+</section>
+
+<!-- ═══ V1 EDITORIAL ═══ -->
+<section class="variant" id="v1">
+  <div class="site-head">
+    <div class="bar">
+      <a class="logo" href="#"><span class="dia"></span><span class="n serif">Rosy</span><span class="s">Atelier</span></a>
+      <nav class="nav">
+        <a class="plink on" data-i="01" href="#">پورتفولیو</a>
+        <a class="plink" data-i="02" href="#">آکادمی</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn-login ghost" href="#">ورود</a>
+        <button class="menu-btn"><span class="burger"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="hero"><div class="h-in">
+    <div class="kicker">Portfolio · Atelier</div>
+    <h1>طراحی‌هایی که <em>روایت می‌شوند</em></h1>
+    <p>مجموعه‌ی آثار استودیو روزی آتلیه — از هویت بصری تا تجربه‌ی کاربری.</p>
+  </div></div>
+  <div class="body">
+    <div class="card"><h3>چرا تحریریه‌ای؟</h3><p>پروژه‌ی شما آتلیه‌ی طراحی است، نه داشبورد SaaS. لینک‌های متنی با index کوچک حس کاتالوگ و گالری می‌سازند.</p></div>
+    <div class="card"><h3>سلسله‌مراتب</h3><p>لوگو → نویگیشن → CTA. فقط CTA سبز توپر است؛ بقیه با line-height و hover طلایی آرام می‌درخشند.</p></div>
+    <div class="card"><h3>حالت رویا</h3><p>روی هیرو، تایپ سفید با gradient ملایم زیر هدر؛ بعد از اسکرول، کرم یخی + hairline طلایی.</p></div>
+  </div>
+  <div class="foot">Header Mockup — scroll کنید تا حالت فشرده دیده شود</div>
+</section>
+
+<!-- ═══ V2 FLOATING CAPSULE ═══ -->
+<section class="variant" id="v2">
+  <div class="site-head">
+    <div class="bar">
+      <a class="logo" href="#"><span class="dia"></span><span class="n serif">Rosy</span><span class="s">Atelier</span></a>
+      <div class="navwrap pill-nav">
+        <a class="plink on" href="#"><span class="dot"></span>پورتفولیو</a>
+        <a class="plink" href="#"><span class="dot"></span>آکادمی</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn-login solid" href="#">ورود</a>
+        <button class="menu-btn"><span class="burger"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="hero"><div class="h-in">
+    <div class="kicker">Portfolio · Atelier</div>
+    <h1>طراحی‌هایی که <em>روایت می‌شوند</em></h1>
+    <p>مجموعه‌ی آثار استودیو روزی آتلیه — از هویت بصری تا تجربه‌ی کاربری.</p>
+  </div></div>
+  <div class="body">
+    <div class="card"><h3>نکته</h3><p>کپسول شناور فضای تنفس می‌دهد و CTA سبز به‌عنوان تنها توپر پررنگ، نقطه‌ی کانونی می‌شود.</p></div>
+    <div class="card"><h3>Segmmented nav</h3><p>نویگیشن داخل یک سطح خاکستری ملایم؛ آیتم فعال capsule سفید با سایه می‌گیرد.</p></div>
+    <div class="card"><h3>موشن</h3><p>ورود/خروج نرم با translateY، حس «object شناور» روی محتوا.</p></div>
+  </div>
+  <div class="foot">Header Mockup — scroll کنید تا حالت فشرده دیده شود</div>
+</section>
+
+<!-- ═══ V3 MAGAZINE DOUBLE-BAR ═══ -->
+<section class="variant" id="v3">
+  <div class="site-head">
+    <div class="topstrip"><span class="tag">New</span> ثبت‌نام آکادمی زمستانی شروع شد — ظرفیت محدود</div>
+    <div class="bar">
+      <a class="logo" href="#"><span class="dia"></span><span class="n serif">Rosy Atelier</span></a>
+      <nav class="nav">
+        <a class="plink on" href="#">پورتفولیو</a>
+        <a class="plink" href="#">آکادمی</a>
+        <a class="plink" href="#">درباره</a>
+        <a class="plink" href="#">تماس</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn-login solid" href="#">ورود</a>
+        <button class="menu-btn"><span class="burger"><i></i><i></i></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="hero"><div class="h-in">
+    <div class="kicker">Portfolio · Atelier</div>
+    <h1>طراحی‌هایی که <em>روایت می‌شوند</em></h1>
+    <p>مجموعه‌ی آثار استودیو روزی آتلیه — از هویت بصری تا تجربه‌ی کاربری.</p>
+  </div></div>
+  <div class="body">
+    <div class="card"><h3>دوبار</h3><p>نوار اعلان ۳۶px + ردیف اصلی. اسکرول نوار اعلان را جمع می‌کند و فقط نوار اصلی می‌ماند — ساختاری.</p></div>
+    <div class="card"><h3>ناوبری جدولی</h3><p>لینک‌ها با border عمودی جدا می‌شوند و آیتم فعال پس‌زمینه‌ی جوهری می‌گیرد.</p></div>
+    <div class="card"><h3>Wordmark بزرگ</h3><p>نام کامل «Rosy Atelier» با Playfair بزرگ — هویت برند در هدر تبدیل به hero ثانویه می‌شود.</p></div>
+  </div>
+  <div class="foot">Header Mockup — scroll کنید تا نوار اعلان جمع شود</div>
+</section>
+
+<script type="6e10a4ff47e5aba8d2276d95-text/javascript">
+  const switcher = document.getElementById('switcher');
+  const notes = document.querySelectorAll('.note .v');
+  const variants = document.querySelectorAll('.variant');
+
+  function show(id){
+    variants.forEach(v => v.classList.toggle('on', v.id === id));
+    notes.forEach((n,i) => n.classList.toggle('on', 'v'+i === id));
+    switcher.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+    document.querySelectorAll('.variant.on .site-head').forEach(h => h.parentElement.classList.remove('scrolled'));
+    window.scrollTo(0,0);
+  }
+  switcher.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (b) show(b.dataset.v);
+  });
+
+  // scroll spy: compress header + mark active link
+  const links = ['پورتفولیو','آکادمی'];
+  variants.forEach(v => {
+    const head = v.querySelector('.site-head');
+    const nav = v.querySelectorAll('.plink');
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        head.parentElement.classList.toggle('scrolled', y > 40);
+        head.parentElement.classList.toggle('over', y < window.innerHeight * 0.55 && !head.parentElement.classList.contains('scrolled'));
+        // active link fake: second link activates after scroll
+        nav.forEach((a,i) => a.classList.toggle('on', (y > 700) ? i===1 : i===0));
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  });
+</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="6e10a4ff47e5aba8d2276d95-|49" defer></script></body>
+</html>

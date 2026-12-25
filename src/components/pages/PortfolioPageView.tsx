@@ -8,7 +8,7 @@ import { PagePopups } from "@/components/site/PagePopups";
 import { activeBanners } from "@/lib/banners";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { TrustBar } from "@/components/portfolio/TrustBar";
-import { PortfolioCollaboration, PortfolioIntro } from "@/components/portfolio/PortfolioIntro";
+import { PortfolioCollaboration, PortfolioIntro, SectionEditorialRail } from "@/components/portfolio/PortfolioIntro";
 import { Reveal } from "@/components/ui/Reveal";
 import { EducationCard } from "@/components/cards/EducationCard";
 import { publicEducationItems } from "@/lib/academy/publication";
@@ -75,11 +75,14 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
         heroControls={pages.portfolio.hero}
         copy={{
           eyebrow: (locale === "fa" ? pages.portfolio.hero.eyebrowFa : pages.portfolio.hero.eyebrowEn) ?? "",
+          kicker: (locale === "fa" ? pages.portfolio.hero.kickerFa : pages.portfolio.hero.kickerEn) ?? "",
           titleLine1Fa: pages.portfolio.hero.titleFa ?? "",
           titleLine1En: pages.portfolio.hero.titleEn ?? "",
           titleLine2Fa: pages.portfolio.hero.titleLine2Fa ?? "",
           titleLine2En: pages.portfolio.hero.titleLine2En ?? "",
           subtitle: (locale === "fa" ? pages.portfolio.hero.subtitleFa : pages.portfolio.hero.subtitleEn) ?? "",
+          badge: (locale === "fa" ? pages.portfolio.hero.badgeFa : pages.portfolio.hero.badgeEn) ?? "",
+          index: (locale === "fa" ? pages.portfolio.hero.indexFa : pages.portfolio.hero.indexEn) ?? "",
           glow: pages.portfolio.hero.glow,
           effect: pages.portfolio.hero.textEffect,
           primary: {
@@ -98,8 +101,9 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
           */
           src: heroFilm.src,
           poster: heroFilm.poster,
+          caption: locale === "fa" ? heroFilm.captionFa : heroFilm.captionEn,
         }}
-        settings={content.portfolioHero}
+        settings={{ videoOffsetLeft: 160, ...(content.portfolioHero ?? {}) }}
         previewOnly={previewOnly}
       />
 
@@ -135,20 +139,18 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
                   {locale === "fa" ? "۰۴" : "04"}
                 </span>
 
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-                  <p className="flex items-center gap-3 text-label text-accent">
-                    <span className="inline-block h-px w-6 bg-accent/60" />
-                    {localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
-                  </p>
-                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
-                    {localizedCopy(
-                      copy("works"),
-                      "eyebrow",
-                      locale === "fa" ? "en" : "fa",
-                      locale === "fa" ? "Works & projects" : "آثار و پروژه‌ها",
-                    )}
-                  </p>
-                </div>
+                <SectionEditorialRail
+                  label={localizedCopy(copy("works"), "eyebrow", locale, locale === "fa" ? "آثار و پروژه‌ها" : "Works & projects")}
+                  secondary={localizedCopy(
+                    copy("works"),
+                    "eyebrow",
+                    locale === "fa" ? "en" : "fa",
+                    locale === "fa" ? "Works & projects" : "آثار و پروژه‌ها",
+                  )}
+                  secondaryDir={locale === "fa" ? "ltr" : "rtl"}
+                  index={locale === "fa" ? "۰۴" : "04"}
+                  fa={locale === "fa"}
+                />
 
                 <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
                   <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">
@@ -196,15 +198,18 @@ export function PortfolioPageView({ locale, content, discipline, previewOnly = f
                 </span>
 
                 <PagePopups banners={banners} locale={locale} section="academy" />
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-                  <p className="flex items-center gap-3 text-label text-accent">
-                    <span className="inline-block h-px w-6 bg-accent/60" />
-                    {localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
-                  </p>
-                  <p className="hidden text-label text-muted sm:block" dir={locale === "fa" ? "ltr" : "rtl"}>
-                    {localizedCopy(copy("academy"), "eyebrow", locale === "fa" ? "en" : "fa", locale === "fa" ? "Rosie Atelier Academy" : "آکادمی آتلیه رزی")}
-                  </p>
-                </div>
+                <SectionEditorialRail
+                  label={localizedCopy(copy("academy"), "eyebrow", locale, locale === "fa" ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy")}
+                  secondary={localizedCopy(
+                    copy("academy"),
+                    "eyebrow",
+                    locale === "fa" ? "en" : "fa",
+                    locale === "fa" ? "Rosie Atelier Academy" : "آکادمی آتلیه رزی",
+                  )}
+                  secondaryDir={locale === "fa" ? "ltr" : "rtl"}
+                  index={locale === "fa" ? "۰۵" : "05"}
+                  fa={locale === "fa"}
+                />
 
                 <div className="relative z-10 mt-9 grid gap-7 lg:grid-cols-12 lg:gap-12">
                   <h2 className="font-display text-balance text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.15] lg:col-span-7">

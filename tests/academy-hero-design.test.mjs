@@ -4,11 +4,13 @@ import fs from "node:fs";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 
-test("academy hero uses the portfolio's full-screen editorial split, with its own course and learning details", () => {
+test("academy hero reuses the portfolio's gilt-plate split, with its own course and learning details", () => {
   const page = read("src/components/pages/AcademyPageView.tsx") + read("src/lib/academy/page-model.ts");
-  assert.match(page, /hero-managed-height relative isolate flex flex-col justify-center/);
+  assert.match(page, /hero-managed-height relative isolate flex flex-col px-3/);
   assert.match(page, /--hero-min-height-mobile.*100svh/);
-  assert.match(page, /lg:grid-cols-12 lg:gap-12/);
+  assert.match(page, /portfolio-hero-plate/);
+  assert.match(page, /portfolio-hero-grid/);
+  assert.match(page, /portfolio-hero-video-column/);
   assert.match(page, /AcademyHeroPreview src=\{heroVideo\} poster=\{heroVideoPoster\}/);
   assert.match(page, /heroStats\.map/);
   assert.match(page, /perks\.map/);
@@ -23,5 +25,5 @@ test("academy headline keeps its existing default copy and supports an editable 
   assert.match(page, /یاد بگیر، بساز، بفروش\./);
   assert.match(page, /heroTitleLine2Override/);
   assert.match(page, /hero\.titleLine2Fa/);
-  assert.match(editor, /تیتر — خط دوم برجسته/);
+  assert.match(editor, /تیتر اصلی/);
 });

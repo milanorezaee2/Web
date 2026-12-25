@@ -219,7 +219,6 @@ test("no public surface is dark any more — heroes, sub-pages and lists are pap
    * checked separately below. Every ordinary surface stays on paper.
    */
   const files = [
-    "src/components/portfolio/PortfolioHeroVideo.tsx",
     "src/components/academy/VideoGrid.tsx",
     "src/components/site/SiteBar.tsx",
     "src/components/site/PopupFrame.tsx",
@@ -303,10 +302,10 @@ test("the header stays white for the whole hero and turns solid past it", () => 
    */
   const logo = read("src/components/layout/Logo.tsx");
   assert.match(logo, /tone\?: "paper" \| "photo"/);
-  assert.match(logo, /photo: \{ ink: "#ffffff", jade: "#8fd0c4" \}/, "the photographic tone is white and pale jade");
+  assert.match(logo, /photo: \{ ink: "#ffffff", jade: "#3d8b7a" \}/, "the photographic tone is white and deep jade");
   assert.match(logo, /<span className="atelier-logo__name" style=\{\{ color: palette\.ink \}\}>\{motion \? glyphs\(name, 0\) : name\}<\/span>/, "the managed brand name takes the tone directly and can reveal by glyph");
   assert.match(logo, /<span className="atelier-logo__studio" style=\{\{ color: palette\.jade \}\}>\{motion \? glyphs\(studio, Array\.from\(name\)\.length\) : studio\}<\/span>/, "the studio name follows the same reveal");
-  assert.match(logo, /fill: tone === "photo" \? "#a9e0d6"/, "the crest turns pale jade");
+  assert.match(logo, /fill: tone === "photo" \? "#4e9a8a"/, "the crest turns deep jade");
 
   /* The tone change rides the header's own 300ms ramp. */
   const css = read("src/app/globals.css");

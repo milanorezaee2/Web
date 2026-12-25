@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
-import { GraduationCap, ArrowUpRight, Users, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Users, CheckCircle2 } from "lucide-react";
 import { EditorialSectionHeading } from "@/components/ui/EditorialSectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { AcademyClient } from "@/app/[locale]/academy/AcademyClient";
@@ -21,102 +22,177 @@ type Model = ReturnType<typeof createAcademyPageModel>;
 export function AcademyPageView({ model, nonce, previewOnly = false }: { model: Model; nonce?: string; previewOnly?: boolean }) {
   const {
     locale, site, d, isFA, banners, pages, academySlides, show, copy, editorialHeading,
-    heroEyebrowOverride, heroSubtitleOverride, heroTitleLine1, heroTitleLine2,
+    heroEyebrowOverride, heroSubtitleOverride, heroTitleLine1, heroTitleLine2, heroRailBadge, heroRailIndex,
     academyHeroHeight, heroGlow, primaryCta, secondaryCta, textEffect, stats, clientItems,
     featured, featuredVideo, worksPreview, heroVideo, heroVideoPoster, heroFilmCaption, galleryEntries,
     liveEvent, n, cats, initialCategory, books, featuredLessons, featuredStats, heroStats,
     perks, trustRows,
     learnRows, processRows, jsonLd,
   } = model;
+
+  /* The same cinematic stagger the portfolio cover uses: every text beat rises
+     in sequence; «بدون افکت» in the panel keeps the whole column still. */
+  const cinematic = (pages.academy.hero.textEffect ?? "reveal") !== "none";
+  const stag = (delay: number) => ({
+    className: cinematic ? "anim-fade-up" : "",
+    style: (cinematic ? { animationDelay: `${delay}ms` } : undefined) as CSSProperties | undefined,
+  });
+
   return (
     <>
       <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {/* ── Hero ──────────────────────────────────────────────── */}
-      <section data-hero className="hero-managed-height relative isolate flex flex-col justify-center overflow-hidden bg-[#0c1018] text-white" style={academyHeroHeight}>
-        {/* Four frames from the school's own material: ornament, the making,
-            a repeat study, and a finished colourway. */}
-        <CinematicBackdrop
-          slides={academySlides.length ? academySlides : [{ src: "/images/education/e04.jpg" }]}
-          scrim="light"
-          tint={pages.academy.hero.scrim}
-          focusX={pages.academy.hero.focusX}
-          focusY={pages.academy.hero.focusY}
-          priority
-          interval={pages.academy.hero.intervalMs}
-        />
-        {/* هاله — the panel can switch it off; on is the shipped look. */}
-        {heroGlow && (
-          <>
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(68%_60%_at_82%_12%,rgba(201,162,39,0.17)_0%,rgba(12,16,24,0)_62%)]" />
-            <div className="pointer-events-none absolute inset-y-0 start-0 w-[48%] bg-[radial-gradient(60%_55%_at_24%_48%,rgba(143,208,196,0.10)_0%,rgba(12,16,24,0)_74%)]" />
-          </>
-        )}
+      {/* ── Hero — the same gilt-plate split as the portfolio cover ── */}
+      <section
+        data-hero
+        className="hero-managed-height relative isolate flex flex-col px-3 pb-3 pt-[calc(var(--header-h-mobile)+0.75rem)] sm:px-4 sm:pb-4 md:px-5 md:pt-[calc(var(--header-h)+1.25rem)] lg:px-6 lg:pb-6"
+        style={{ ...academyHeroHeight, ...(previewOnly ? { marginBlockEnd: "2rem" } : {}) }}
+      >
+        <div className="portfolio-hero-plate relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] border border-[#e4cba4]/45 bg-[#0d1512] text-white shadow-[0_36px_80px_-44px_rgba(13,21,18,0.65),inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:rounded-[28px] lg:rounded-[34px]">
+          {/* Four frames from the school's own material: ornament, the making,
+              a repeat study, and a finished colourway. */}
+          <CinematicBackdrop
+            slides={academySlides.length ? academySlides : [{ src: "/images/education/e04.jpg" }]}
+            scrim="light"
+            tint={pages.academy.hero.scrim}
+            focusX={pages.academy.hero.focusX}
+            focusY={pages.academy.hero.focusY}
+            priority
+            interval={pages.academy.hero.intervalMs}
+          />
+          {/* هاله — the panel can switch it off; on is the shipped look. */}
+          {heroGlow && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 start-0 w-[70%] bg-[radial-gradient(60%_55%_at_25%_45%,rgba(143,208,196,0.16)_0%,rgba(13,21,18,0)_70%)]"
+            />
+          )}
 
-        <div className="container-x relative z-10 flex flex-1 flex-col justify-center pb-[22px] pt-[calc(var(--header-h-mobile)+1rem)] md:pb-[32px] md:pt-[calc(var(--header-h)+1.5rem)]">
-          {/* Rail */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4 text-[10px] tracking-[0.26em] text-white/40" dir="ltr">
-            <span>ROSIE ATELIER — ACADEMY</span>
-            <span className="text-[#8fd0c4]/90">01 / SCHOOL</span>
-          </div>
-
-          <div className="public-hero-main-grid grid flex-1 items-center gap-8 py-7 md:py-9 lg:grid-cols-12 lg:gap-12">
-            {/* Copy */}
-            <div className={`relative min-w-0 lg:col-span-5 ${textEffect.wrapper}`}>
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e4cba4]">
-                <GraduationCap className="h-4 w-4" />
-                {heroEyebrowOverride || d.nav.education}
-              </span>
-
-              <h1 className={`public-hero-title mt-5 text-balance font-display text-[clamp(2.15rem,6.4vw,5rem)] leading-[1.13] tracking-tight text-white ${textEffect.line(0).className}`} style={textEffect.line(0).style}>
-                <span className="block">{heroTitleLine1}</span>
-                {heroTitleLine2 && <span className="mt-2 block text-[#e4cba4]">{heroTitleLine2}</span>}
-              </h1>
-
-              <p
-                className={`public-hero-copy mt-5 max-w-[44ch] text-[15px] leading-8 text-white/70 md:text-base ${textEffect.line(1).className}`}
-                style={textEffect.line(1).style}
-              >
-                {heroSubtitleOverride ||
-                  (isFA
-                    ? "دوره‌های تخصصی طراحی پترن، ورکشاپ‌های زنده و وبینارهای حرفه‌ای — از مبانی تا عرضه بین‌المللی."
-                    : "Specialist pattern design courses, live workshops and professional webinars — from foundations to international publishing.")}
-              </p>
-
-              <div className="public-hero-actions anim-fade-up mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3" style={{ animationDelay: "160ms" }}>
-                <a
-                  href={primaryCta.href || "#courses"}
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0f6d61] px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(15,109,97,0.85)] transition-colors hover:bg-[#128275] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                >
-                  {primaryCta.label || (isFA ? "شروع یادگیری" : "Start learning")}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 rtl-flip" aria-hidden />
-                </a>
-                {(featured || secondaryCta.label) && (
-                  <Link
-                    href={secondaryCta.href || (featured ? href(locale, `/academy/${featured.slug}`) : "#courses")}
-                    className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/20 px-6 text-sm text-white/85 transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                  >
-                    {secondaryCta.label || (isFA ? "دورهٔ شاخص" : "Featured course")}
-                  </Link>
-                )}
+          {/* ── Top editorial rail: matches SectionEditorialRail width & alignment ── */}
+          <div className="container-x relative px-5 pt-6 sm:px-8 md:px-10 md:pt-8">
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4">
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#e4cba4]/40 bg-[#0d1512]/65 px-4 py-1.5 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
+                <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center" aria-hidden>
+                  <span className="absolute h-2.5 w-2.5 rotate-45 rounded-[2px] border border-[#e4cba4]/80 bg-[#e4cba4]/25" />
+                  <span className="h-1 w-1 rotate-45 bg-[#e4cba4] shadow-[0_0_8px_rgba(228,203,164,0.95)]" />
+                </span>
+                <span className="h-px w-6 shrink-0 bg-gradient-to-l from-[#8fd0c4]/85 to-[#e4cba4]/80" aria-hidden />
+                <p className={`text-[15px] font-semibold text-[#8fd0c4] ${isFA ? "tracking-normal" : "uppercase tracking-[0.14em]"}`}>
+                  {heroEyebrowOverride || d.nav.education}
+                </p>
+                <span className="hidden h-1 w-1 shrink-0 rounded-full bg-[#8fd0c4]/75 sm:inline-block" aria-hidden />
               </div>
 
-              {/* Numbers, ruled like an editorial index */}
-              <dl className="anim-fade-up mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/12 pt-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4" style={{ animationDelay: "220ms" }}>
-                {heroStats.map((stat) => (
-                  <div key={stat.label} className="min-w-0">
-                    <dt className="text-[10px] uppercase tracking-[0.2em] text-white/40">{stat.label}</dt>
-                    <dd className="mt-1 font-display text-h3 tabular-nums leading-none text-white">{stat.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+              <div className="hidden items-center gap-3 sm:flex" aria-hidden>
+                <span className="h-px w-10 bg-gradient-to-l from-white/20 to-[#e4cba4]/60" />
+                <span className={`rounded-full bg-[#0d1512]/45 px-2.5 py-0.5 text-[11px] font-medium text-[#f5efe1]/85 backdrop-blur-sm ${isFA ? "tracking-normal" : "uppercase tracking-[0.2em]"}`}>
+                  {heroRailBadge}
+                </span>
+                <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[#e4cba4]/40 bg-[#0d1512]/60 px-3 text-[11px] font-semibold tabular-nums text-[#e4cba4] backdrop-blur-md" dir="ltr">
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#e4cba4]" />
+                  {heroRailIndex}
+                </span>
+              </div>
 
-            {/* Featured preview plate */}
-            {featured && (
-              <div className="relative min-w-0 lg:col-span-7">
-                <span aria-hidden className="pointer-events-none absolute -top-8 end-5 z-10 hidden font-display text-[clamp(3rem,7vw,6rem)] leading-none text-white/[0.08] lg:block">01</span>
-                <div className="relative rounded-[28px] border border-[#e4cba4]/25 bg-white/[0.035] p-2.5 shadow-[0_42px_100px_-52px_rgba(0,0,0,0.95)] backdrop-blur-[2px] sm:rounded-[32px] sm:p-3">
-                  <span aria-hidden className="pointer-events-none absolute -inset-1 -z-10 rounded-[30px] border border-white/[0.07] sm:rounded-[34px]" />
+              {/* Delicate gradient bottom rule */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e4cba4]/45 to-transparent"
+              />
+            </div>
+          </div>
+
+          <div className="container-x relative flex flex-1 flex-col justify-center px-5 pb-9 pt-6 sm:px-8 md:px-10 md:pb-12 md:pt-8 lg:pb-10">
+            <div className="portfolio-hero-grid">
+              {/* ── Editorial column: kicker, headline, copy and actions as one voice ── */}
+              <div className={`portfolio-hero-copy min-w-0 ${textEffect.wrapper}`}>
+                <p
+                  className={`portfolio-hero-kicker ${stag(0).className} ${isFA ? "" : "uppercase tracking-[0.14em]"}`}
+                  style={stag(0).style}
+                >
+                  <span className="inline-flex items-center gap-2.5 rounded-full border border-[#e4cba4]/45 bg-[#0d1512]/60 py-1.5 ps-3 pe-4 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
+                    <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center" aria-hidden>
+                      <span className="absolute h-2.5 w-2.5 rotate-45 rounded-[2px] border border-[#e4cba4]/80 bg-[#e4cba4]/25" />
+                      <span className="h-1 w-1 rotate-45 bg-[#e4cba4] shadow-[0_0_8px_rgba(228,203,164,0.95)]" />
+                    </span>
+                    <span className="h-px w-6 shrink-0 bg-gradient-to-l from-[#8fd0c4]/85 to-[#e4cba4]/80" aria-hidden />
+                    <span className="text-sm font-semibold text-[#e4cba4] sm:text-base">{heroTitleLine1}</span>
+                  </span>
+                </p>
+
+                <h1
+                  className={`public-hero-title mt-4 text-balance font-display text-[clamp(2.8rem,8vw,6.5rem)] leading-[1.1] tracking-tight text-white [text-shadow:0_10px_44px_rgba(0,0,0,0.55)] ${stag(120).className}`}
+                  style={stag(120).style}
+                >
+                  {heroTitleLine2 ? (
+                    <span className="block whitespace-nowrap text-[clamp(2.15rem,6.4vw,5rem)] leading-[1.1] bg-[length:220%_100%] bg-gradient-to-l from-[#f8eed4] via-[#e4cba4] to-[#c9a227] bg-clip-text text-transparent [animation:ra-shimmer_7s_ease-in-out_infinite] motion-reduce:animate-none">
+                      {heroTitleLine2}
+                    </span>
+                  ) : (
+                    <span className="block whitespace-nowrap">{heroTitleLine1}</span>
+                  )}
+                </h1>
+
+                {/* Rhythm rule: a fine gilt hairline separates the headline from the prose. */}
+                <span
+                  aria-hidden
+                  className={`mt-7 block h-px w-16 bg-gradient-to-l from-[#e4cba4]/80 via-[#e4cba4]/35 to-transparent sm:w-20 md:mt-8 ${stag(240).className}`}
+                  style={stag(240).style}
+                />
+                <p
+                  className={`public-hero-copy mt-6 max-w-[46ch] text-[17px] leading-9 text-white/70 md:text-lg ${stag(360).className}`}
+                  style={stag(360).style}
+                >
+                  {heroSubtitleOverride ||
+                    (isFA ? (
+                      <>
+                        دوره‌های تخصصی طراحی پترن، ورکشاپ‌های زنده و وبینارهای حرفه‌ای
+                        <br />
+                        از مبانی تا عرضه بین‌المللی.
+                      </>
+                    ) : (
+                      <>
+                        Specialist pattern design courses, live workshops and professional webinars
+                        <br />
+                        from foundations to international publishing.
+                      </>
+                    ))}
+                </p>
+
+                <div
+                  className={`public-hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5 ${stag(480).className}`}
+                  style={stag(480).style}
+                >
+                  <a
+                    href={primaryCta.href || "#courses"}
+                    className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0f6d61] px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-18px_rgba(15,109,97,0.85)] transition-colors hover:bg-[#128275] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    {primaryCta.label || (isFA ? "شروع یادگیری" : "Start learning")}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 rtl-flip" aria-hidden />
+                  </a>
+                  {(featured || secondaryCta.label) && (
+                    <Link
+                      href={secondaryCta.href || (featured ? href(locale, `/academy/${featured.slug}`) : "#courses")}
+                      className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/20 px-6 text-sm text-white/85 transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      {secondaryCta.label || (isFA ? "دورهٔ شاخص" : "Featured course")}
+                    </Link>
+                  )}
+                </div>
+
+                {/* Numbers, ruled like an editorial index */}
+                <dl className={`mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/12 pt-5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 ${stag(560).className}`} style={stag(560).style}>
+                  {heroStats.map((stat) => (
+                    <div key={stat.label} className="min-w-0">
+                      <dt className="text-[10px] uppercase tracking-[0.2em] text-white/40">{stat.label}</dt>
+                      <dd className="mt-1 font-display text-h3 tabular-nums leading-none text-white">{stat.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              {/* ── The film column: the academy's preview plate with the featured course ── */}
+              {featured && (
+                <div className="portfolio-hero-video-column">
                   <AcademyHeroPreview src={heroVideo} poster={heroVideoPoster} previewOnly={previewOnly}>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0f6d61] px-3 py-1 text-[11px] font-semibold text-white">
@@ -171,24 +247,26 @@ export function AcademyPageView({ model, nonce, previewOnly = false }: { model: 
                     </div>
                   </AcademyHeroPreview>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           {/* Slim fact rail — replaces the chip grid the hero used to carry */}
-          <ul className="mt-3 grid gap-x-8 gap-y-3 border-t border-[#e4cba4]/20 pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            {perks.map(({ icon: Icon, label, desc }) => (
-              <li key={label} className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#e4cba4]/20 bg-[#e4cba4]/[0.06]">
-                  <Icon className="h-3.5 w-3.5 text-[#e4cba4]" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13px] font-medium text-white/90">{label}</span>
-                  <span className="block text-[11px] leading-5 text-white/45">{desc}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="container-x relative px-5 pb-6 sm:px-8 md:px-10 lg:pb-8">
+            <ul className={`grid gap-x-8 gap-y-3 border-t border-[#e4cba4]/20 pt-4 sm:grid-cols-2 lg:grid-cols-4 ${stag(640).className}`} style={stag(640).style}>
+              {perks.map(({ icon: Icon, label, desc }) => (
+                <li key={label} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#e4cba4]/20 bg-[#e4cba4]/[0.06]">
+                    <Icon className="h-3.5 w-3.5 text-[#e4cba4]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13px] font-medium text-white/90">{label}</span>
+                    <span className="block text-[11px] leading-5 text-white/45">{desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

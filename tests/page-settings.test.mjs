@@ -543,7 +543,7 @@ test("hero headline lines are stored separately and the gold line survives", () 
   const afterLineOne = exports.resolvePages({ portfolio: { hero: { titleFa: "فقط خط اول" } } });
   assert.equal(afterLineOne.portfolio.hero.titleLine2Fa, undefined, "absent, so the page's default gold line renders");
   const portfolio = read("src/components/portfolio/PortfolioHero.tsx");
-  assert.match(portfolio, /const titleLine2 = .*copy\?\.titleLine2Fa.*\|\| .*cfg\.titleLine2Fa/);
+  assert.match(portfolio, /const titleLine2 = .*copy\?\.titleLine2Fa.*\|\| .*builtin\.titleLine2Fa/);
 });
 
 test("the admin panel is a Persian-only workspace with no URL boxes to type into", () => {

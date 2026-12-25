@@ -898,27 +898,8 @@ export interface FinancialConfig {
 
 /** تنظیمات ظاهری و محتوایی هیرو صفحه پورتفولیو */
 export interface PortfolioHeroSettings {
-  /** کارت مدرس: نمایش یا پنهان */
-  instructorCardVisible: boolean;
-  /** استایل کارت: glass | solid | invisible */
-  instructorCardStyle: "glass" | "solid" | "invisible";
-  /** تصویر مدرس: گرد یا مربع‌گوش */
-  instructorAvatarShape: "circle" | "rounded";
-  /** اندازه محتوای کارت: sm | md */
-  instructorCardSize: "sm" | "md";
   /** مقدار کشش کادر ویدئو از سمت چپ (پیکسل) */
   videoOffsetLeft: number;
-  /** متن سردبیری هیرو — فارسی */
-  eyebrowFa: string;
-  eyebrowEn: string;
-  /** تیتر اصلی */
-  titleLine1Fa: string;
-  titleLine1En: string;
-  titleLine2Fa: string;
-  titleLine2En: string;
-  /** توضیحات زیر تیتر */
-  descFa: string;
-  descEn: string;
 }
 
 /**

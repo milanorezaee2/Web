@@ -4729,7 +4729,7 @@
       "instructorCardStyle": "invisible",
       "instructorAvatarShape": "circle",
       "instructorCardSize": "sm",
-      "videoOffsetLeft": 100,
+      "videoOffsetLeft": 0,
       "eyebrowFa": "روایت یک نگاه، از نقش تا فضا",
       "eyebrowEn": "A creative practice, from pattern to space",
       "titleLine1Fa": "از یک نقش،",

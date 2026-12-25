@@ -30,13 +30,15 @@ test("portfolio consumes saved introduction and sticky CTA while retaining shipp
   assert.match(page, /portfolioContentHref\(locale, portfolioProfile\.stickyCta\.secondaryHref/);
 });
 
-test("portfolio editorial columns use explicit responsive CSS in the Vite build", () => {
+test("portfolio founder dossier uses explicit responsive CSS in the Vite build", () => {
   const intro = read("src/components/portfolio/PortfolioIntro.tsx");
   const css = read("src/app/globals.css");
-  assert.match(intro, /portfolio-intro-spread/);
-  assert.match(intro, /portfolio-profile-reading-grid/);
-  assert.match(css, /\.portfolio-intro-spread\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) 348px/);
-  assert.match(css, /\.portfolio-profile-reading-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 640px\) minmax\(0, 1fr\)/);
+  assert.match(intro, /portfolio-dossier-grid/);
+  assert.match(intro, /portfolio-founder-portrait/);
+  assert.match(intro, /portfolio-path-grid/);
+  assert.match(css, /\.portfolio-dossier-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 21rem\) minmax\(0, 1fr\)/);
+  assert.match(css, /\.portfolio-path-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.portfolio-founder-portrait\s*\{[^}]*border-radius:\s*9999px/);
 });
 
 test("footer settings are read by the global layout and dynamic manager data stays linked", () => {
