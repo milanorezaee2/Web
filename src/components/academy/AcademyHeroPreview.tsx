@@ -75,17 +75,17 @@ export function AcademyHeroPreview({
   }, []);
 
   return (
-    <div className={cn("group/preview relative flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-white/10 shadow-elevated sm:min-h-[420px]", className)}>
+    <div className={cn("group/preview relative flex min-h-[340px] flex-col overflow-hidden rounded-[22px] border border-[#e4cba4]/35 bg-gradient-to-br from-[#e4cba4]/[0.12] via-white/[0.04] to-[#8fd0c4]/[0.07] shadow-[0_38px_90px_-42px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.16),0_0_0_1px_rgba(228,203,164,0.18)] backdrop-blur-md transition-[border-color,box-shadow] duration-500 hover:border-[#e4cba4]/55 hover:shadow-[0_44px_100px_-40px_rgba(0,0,0,0.96),0_0_40px_-24px_rgba(228,203,164,0.32),inset_0_1px_0_rgba(255,255,255,0.22),0_0_0_1px_rgba(228,203,164,0.28)] sm:min-h-[420px] sm:rounded-[26px]", className)}>
       {previewOnly && poster ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75" />
+        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75 ring-1 ring-inset ring-white/12" />
       ) : failed && poster ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75" />
+        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75 ring-1 ring-inset ring-white/12" />
       ) : src ? (
         <video
           ref={ref}
-          className="absolute inset-0 h-full w-full object-cover brightness-[0.78]"
+          className="absolute inset-0 h-full w-full object-cover brightness-[0.78] ring-1 ring-inset ring-white/12"
           src={src}
           poster={poster || undefined}
           loop
@@ -96,7 +96,7 @@ export function AcademyHeroPreview({
         />
       ) : poster ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75" />
+        <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover brightness-75 ring-1 ring-inset ring-white/12" />
       ) : null}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1018]/95 via-[#0c1018]/30 to-transparent" />
 

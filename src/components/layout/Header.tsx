@@ -163,13 +163,28 @@ export function Header({ settings }: { settings?: HeaderContent }) {
         )}
         <div
           className={cn(
-            "site-header__inner container-x flex items-center justify-between gap-4 sm:gap-6 transition-[height] duration-300",
-            scrolled ? "h-14 sm:h-[var(--header-h-compact)]" : "h-16 sm:h-[var(--header-h)]",
+            "site-header__inner container-x flex items-center justify-between gap-4 sm:gap-6",
+            "h-14 sm:h-[var(--header-h)]",
           )}
         >
-          <Link href={portfolioContentHref(locale, headerCopy.brandHref, "/portfolio")} className="flex items-center shrink-0 group" aria-label={`${headerCopy.brandName}${headerCopy.brandStudio}`}>
+          <Link
+            href={portfolioContentHref(locale, headerCopy.brandHref, "/portfolio")}
+            className={cn(
+              "header-logo-frame group inline-flex shrink-0 items-center gap-2.5 rounded-full px-4 py-1.5 transition-transform duration-300",
+              "hover:-translate-y-px",
+            )}
+            aria-label={`${headerCopy.brandName}${headerCopy.brandStudio}`}
+          >
+            <div className="header-logo-pill" />
+            <span
+              aria-hidden
+              className={cn(
+                "header-logo-diamond hidden h-2 w-2 shrink-0 rotate-45 rounded-[2px] transition-transform duration-300 group-hover:scale-125 sm:inline-block",
+                "bg-[#b68d54] shadow-[0_0_8px_rgba(182,141,84,0.5)]",
+              )}
+            />
             {overPhoto && headerCopy.photoLogoSrc !== DEFAULT_HEADER_CONTENT.photoLogoSrc ? (
-              headerCopy.photoLogoSrc ? <SiteImage src={headerCopy.photoLogoSrc} alt="" width={137} height={35} className="site-header__hero-logo transition-opacity duration-300 group-hover:opacity-75" /> : null
+              headerCopy.photoLogoSrc ? <SiteImage src={headerCopy.photoLogoSrc} alt="" width={137} height={35} className="site-header__hero-logo transition-transform duration-300 group-hover:scale-[1.02]" /> : null
             ) : (
               <Logo
                 motion
@@ -177,12 +192,20 @@ export function Header({ settings }: { settings?: HeaderContent }) {
                 name={headerCopy.brandName}
                 studio={headerCopy.brandStudio}
                 ariaLabel={`${headerCopy.brandName}${headerCopy.brandStudio}`}
-                className="text-[17px] transition-opacity duration-300 text-foreground group-hover:opacity-75"
+                className="text-[18px] font-medium transition-transform duration-300 text-foreground group-hover:scale-[1.02]"
               />
             )}
           </Link>
 
-          <nav aria-label={headerCopy.navigationLabel[locale]} className="hidden lg:flex items-center gap-1">
+          <nav
+            aria-label={headerCopy.navigationLabel[locale]}
+            className={cn(
+              "hidden lg:flex items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300",
+              overPhoto
+                ? "border-white/30 bg-white/40 backdrop-blur-xl shadow-[0_14px_32px_-14px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.9)]"
+                : "border-white/30 bg-white/40 backdrop-blur-xl shadow-[0_12px_28px_-16px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.9)]",
+            )}
+          >
             {links.map((l) => {
               const active = pathname.startsWith(l.href);
               return (
@@ -190,19 +213,28 @@ export function Header({ settings }: { settings?: HeaderContent }) {
                   key={l.key}
                   href={l.href}
                   className={cn(
-                    "relative inline-flex h-10 items-center rounded-md px-3.5 text-[14px] font-medium transition-colors",
-                    overPhoto ? "text-white/80 hover:text-white" : "text-foreground-secondary hover:text-foreground",
-                    active && (overPhoto ? "text-white" : "text-foreground"),
+                    "header-nav-btn group/nav inline-flex items-center gap-2 rounded-full border font-semibold tracking-tight transition-all duration-300 hover:-translate-y-px",
+                    active
+                      ? "border-[#e4cba4]/55 bg-gradient-to-b from-[#128275] to-[#0f6d61] text-white shadow-[0_10px_22px_-10px_rgba(15,109,97,0.78),inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-[#159384] hover:to-[#0f6d61]"
+                      : "border-border/75 bg-background/60 text-foreground hover:border-[#c9a25e]/60 hover:bg-[#e4cba4]/20 hover:text-accent hover:shadow-[0_8px_18px_-12px_rgba(182,141,84,0.45)]",
                   )}
                 >
-                  {l.label}
-                  <span className={cn("absolute inset-x-3.5 bottom-1 h-px origin-center scale-x-0 bg-current transition-transform duration-300", active && "scale-x-100")} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "h-1.5 w-1.5 shrink-0 rotate-45 rounded-[1px] transition-all duration-300 group-hover/nav:scale-125",
+                      active
+                        ? "bg-[#e4cba4] shadow-[0_0_8px_rgba(228,203,164,0.95)]"
+                        : "bg-accent/45 group-hover/nav:bg-[#b68d54]",
+                    )}
+                  />
+                  <span>{l.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {user ? (
               <div className="relative hidden sm:block" ref={accountRef}>
                 <button
@@ -212,13 +244,13 @@ export function Header({ settings }: { settings?: HeaderContent }) {
                   aria-haspopup="menu"
                   aria-expanded={accountMenu}
                   className={cn(
-                    "flex h-10 items-center gap-1.5 rounded-md px-1.5 transition-colors",
-                    overPhoto ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-foreground-secondary hover:bg-background-secondary hover:text-foreground",
+                    "flex h-10 items-center gap-1.5 rounded-full border ps-1.5 pe-2.5 backdrop-blur-xl transition-all duration-300",
+                    "border-white/30 bg-white/40 backdrop-blur-xl text-foreground-secondary hover:border-white/50 hover:bg-white/50 hover:text-foreground",
                   )}
                 >
                   <span className={cn(
-                    "flex h-8 w-8 items-center justify-center rounded-full text-[13px] font-bold uppercase select-none",
-                    "bg-accent text-white ring-2 ring-accent/25",
+                    "flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold uppercase select-none",
+                    "bg-accent text-white ring-1 ring-[#e4cba4]/50",
                   )}>
                     {user.name.trim().charAt(0)}
                   </span>
@@ -247,13 +279,11 @@ export function Header({ settings }: { settings?: HeaderContent }) {
                 aria-label={headerCopy.loginLabel[locale]}
                 title={headerCopy.loginLabel[locale]}
                 className={cn(
-                  "hidden sm:flex h-10 items-center gap-1.5 rounded-md px-2.5 text-sm transition-colors",
-                  overPhoto
-                    ? "text-white/80 hover:bg-white/10 hover:text-white"
-                    : "text-foreground-secondary hover:bg-background-secondary hover:text-foreground",
+                  "hidden sm:inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium backdrop-blur-xl transition-all duration-300",
+                  "border-white/30 bg-white/40 backdrop-blur-xl text-foreground hover:border-white/50 hover:bg-white/50",
                 )}
               >
-                <User className="h-[18px] w-[18px]" />
+                <User className="h-[16px] w-[16px]" />
                 <span className="hidden md:inline">{headerCopy.loginLabel[locale]}</span>
               </Link>
             ) : null}
@@ -264,8 +294,8 @@ export function Header({ settings }: { settings?: HeaderContent }) {
               aria-label={mobile ? headerCopy.closeMenuLabel[locale] : headerCopy.menuLabel[locale]}
               aria-expanded={mobile}
               className={cn(
-                "lg:hidden flex h-10 w-10 items-center justify-center rounded-md",
-                overPhoto ? "text-white" : "text-foreground",
+                "lg:hidden flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-xl transition-all duration-300",
+                "border-white/30 bg-white/40 backdrop-blur-xl text-foreground hover:border-white/50 hover:bg-white/50",
               )}
             >
               {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -33,7 +33,7 @@ type LogoProps = {
  */
 const TONES = {
   paper: { ink: "currentColor", jade: "var(--p-jade-700)" },
-  photo: { ink: "#ffffff", jade: "#8fd0c4" },
+  photo: { ink: "#ffffff", jade: "#3d8b7a" },
 } as const;
 
 export function Logo({ className = "", variant = "wordmark", size, tone = "paper", name = "Rosy", studio = "Atelier", ariaLabel, motion = false }: LogoProps) {
@@ -67,6 +67,7 @@ export function Logo({ className = "", variant = "wordmark", size, tone = "paper
         color: palette.ink,
         /* The crest and the studio half read from this. */
         ["--accent" as string]: palette.jade,
+        ...(tone === "photo" ? { filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" } : {}),
       }}
       role="img"
       aria-label={ariaLabel ?? `${name}${studio}`}
@@ -116,10 +117,10 @@ export function Logo({ className = "", variant = "wordmark", size, tone = "paper
         <path
           className="atelier-logo__leaf"
           d="M29.8 13.7c.8-4.6 4.1-7.3 7.2-7.1.2 3.2-2.1 6.3-7.2 7.1Z"
-          style={{ fill: tone === "photo" ? "#a9e0d6" : palette.jade, stroke: tone === "photo" ? "#a9e0d6" : palette.jade }}
+          style={{ fill: tone === "photo" ? "#4e9a8a" : palette.jade, stroke: tone === "photo" ? "#4e9a8a" : palette.jade }}
         />
         <path className="atelier-logo__leaf-vein" d="M30.7 13.1c1.5-1.8 3.2-3.3 5.2-4.5" />
-        <circle className="atelier-logo__seed" cx="9.1" cy="24" r="1.05" style={{ fill: tone === "photo" ? "#a9e0d6" : palette.jade }} />
+        <circle className="atelier-logo__seed" cx="9.1" cy="24" r="1.05" style={{ fill: tone === "photo" ? "#4e9a8a" : palette.jade }} />
       </svg>
 
       {!isMark && (
