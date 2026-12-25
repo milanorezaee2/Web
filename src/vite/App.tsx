@@ -529,9 +529,17 @@ function PublicPages() {
   );
 }
 
+/**
+ * GitHub Pages serves this repo from a sub-path (e.g. `/Web/`), while production
+ * (rosyatelier.com / cPanel) serves it from the domain root. Vite's BASE_URL is
+ * `/` in both the dev server and the cPanel build, so the router keeps behaving
+ * exactly as before there, and follows the sub-path when built with `--base`.
+ */
+const routerBasename = (import.meta.env?.BASE_URL ?? "/").replace(/\/$/, "") || undefined;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <SiteDataProvider>
         <ScrollReset />
         <RedirectGate>
