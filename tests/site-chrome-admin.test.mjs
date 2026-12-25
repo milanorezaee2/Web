@@ -36,8 +36,8 @@ test("site brand motion centers the R crest, moves it into place, then reveals l
   assert.match(logo, /style=\{\{ fill: "#ffffff" \}\}/);
   assert.match(css, /atelier-logo__badge-fill \{\s*fill: var\(--accent\)/);
   assert.match(css, /atelier-logo-mark-settle 10s/);
-  assert.match(css, /0%, 19% \{ left: 50%[^\n]*scale\(1\.12\)/);
-  assert.match(css, /24%, 100% \{ left: 0[^\n]*scale\(1\)/);
+  assert.match(css, /0%,\s*19%\s*\{\s*left: 50%;\s*transform:[^}]*scale\(1\.12\)/);
+  assert.match(css, /24%,\s*100%\s*\{\s*left: 0;\s*transform:[^}]*scale\(1\)/);
   assert.match(css, /atelier-logo--motion \.atelier-logo__ring/);
   assert.match(css, /\.atelier-logo__monogram \{[\s\S]*?font-size: 30px/);
   assert.match(css, /atelier-logo--wordmark \.atelier-logo__symbol \{\s*transform: translateY\(-2px\)/);

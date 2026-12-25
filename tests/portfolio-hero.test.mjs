@@ -45,7 +45,7 @@ test('the split hero becomes two columns at desktop widths', () => {
   const hero = fs.readFileSync('src/components/portfolio/PortfolioHero.tsx', 'utf8');
   const css = fs.readFileSync('src/app/globals.css', 'utf8');
   assert.match(hero, /portfolio-hero-grid/);
-  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 0\.92fr\) minmax\(0, 1\.08fr\)/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 0\.96fr\) minmax\(0, 1\.04fr\)/);
 });
 
 test('portfolio preview offset changes only the desktop video frame dimensions', () => {
