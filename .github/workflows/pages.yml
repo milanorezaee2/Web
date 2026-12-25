@@ -2,7 +2,7 @@ name: GitHub Pages static preview
 
 on:
   push:
-    branches: [main, 'arena/f956a0a9-newrazi']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,22 +19,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Creates the Pages site on the first run (build_type: workflow), so the
+      # deploy job below has somewhere to publish to.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
+
       - run: npm ci
-      - name: Generate a read-only snapshot
+
+      # Project Pages is served from /<repo>/, so the bundle is rebuilt with that
+      # base. `dist/` (the cPanel deploy folder) is untouched in the repo: this
+      # build only exists inside the runner.
+      - name: Build static bundle for the Pages sub-path
+        run: npx vite build --base="/${{ github.event.repository.name }}/"
+
+      # Client-side routes (/fa/portfolio, /en/academy, ...) are answered by the
+      # SPA shell so deep links keep working on Pages.
+      - name: Add SPA fallback
         run: |
-          npm run dev -- --hostname 127.0.0.1 --port 3100 > /tmp/site.log 2>&1 &
-          for i in $(seq 1 120); do
-            if curl --silent --fail http://127.0.0.1:3100/api/health > /dev/null; then break; fi
-            sleep 1
-          done
-          node scripts/pages/snapshot.mjs || { cat /tmp/site.log; exit 1; }
+          cp dist/index.html dist/404.html
+          # keep the Pages artifact lean: no PHP/.htaccess files
+          rm -f dist/.htaccess api/.htaccess 2>/dev/null || true
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-output
+          path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
