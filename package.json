@@ -1,0 +1,85 @@
+{
+  "name": "rosie-atelier",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:vite": "vite --config vite.config.mts --host 0.0.0.0",
+    "build:vite": "vite build",
+    "preview:vite": "vite preview --host 0.0.0.0",
+    "migration:contracts": "node scripts/migration/update-phase0-contracts.mjs",
+    "migration:verify:staging": "node scripts/migration/verify-staging-content.mjs",
+    "build": "vite build",
+    "start": "vite preview --host 0.0.0.0",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "push:keys": "web-push generate-vapid-keys --json",
+    "mail:status": "node scripts/mail-test.mjs --status",
+    "mail:test": "node scripts/mail-test.mjs",
+    "check": "tsc --noEmit",
+    "clean:next": "node scripts/stackblitz/clean.mjs",
+    "cap:sync": "cap sync",
+    "android:add": "cap add android && npm run android:icons",
+    "android:icons": "node scripts/generate-android-icons.mjs",
+    "android:sync": "cap sync android && npm run android:icons",
+    "android:apk:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:open": "cap open android",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "build:zip": "npm run build && node scripts/make-dist-zip.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs"
+  },
+  "overrides": {
+    "postcss": "8.5.29"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.9",
+    "@capacitor/core": "7.6.9",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/qrcode": "^1.5.6",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "hls.js": "^1.7.3",
+    "lucide-react": "^1.39.0",
+    "nodemailer": "^10.1.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-router-dom": "^7.18.8",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.5",
+    "tailwind-merge": "^3.6.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.9",
+    "@eslint/eslintrc": "^3",
+    "@php-wasm/node-8-3": "^3.1.54",
+    "@php-wasm/universal": "^3.1.54",
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9",
+    "eslint-config-next": "^15.5.27",
+    "jsdom": "^26.1.0",
+    "next": "^15.5.27",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^8.4.5"
+  },
+  "stackblitz": {
+    "startCommand": "npm run dev",
+    "env": {
+      "ROSIE_STACKBLITZ": "1"
+    }
+  }
+}
