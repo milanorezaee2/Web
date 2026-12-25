@@ -8,16 +8,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Check pages, assets, media and SPA routes
+      - name: Dump full headers
         run: |
           B="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site"
-          curl -sS -o /tmp/index.html "$B/"
-          JS=$(grep -o '/functions/v1/site/assets/[^"]*\.js' /tmp/index.html | head -1)
-          CSS=$(grep -o '/functions/v1/site/assets/[^"]*\.css' /tmp/index.html | head -1)
-          echo "js=$JS"; echo "css=$CSS"
-          for p in "/" "/fa/portfolio" "/en/academy" "$JS" "$CSS" "/images/pattern-silk.jpg" "/robots.txt"; do
-            [ -z "$p" ] && continue
-            CT=$(curl -sS -o /dev/null -D - "$B$p" | grep -i '^content-type' | head -1 | tr -d '\r')
-            CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$B$p")
-            echo "::error::path=$p code=$CODE $CT"
-          done
+          dump() {
+            echo "======== $1"
+            curl -sS -D - -o /dev/null "$1" | tr -d '\r' | sed 's/^/  /'
+          }
+          OUT=$( { dump "$B/"; dump "$B/images/pattern-silk.jpg"; dump "$B/assets/does-not-exist.js"; } 2>&1 )
+          echo "$OUT"
+          echo "::error::$(echo "$OUT" | tr '\n' '|' | head -c 900)"
