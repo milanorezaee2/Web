@@ -37,22 +37,22 @@ test('the hero preview plate keeps responsive sizing in explicit CSS for the Vit
   const hero = fs.readFileSync('src/components/portfolio/PortfolioHero.tsx', 'utf8');
   const css = fs.readFileSync('src/app/globals.css', 'utf8');
   assert.match(hero, /className="portfolio-hero-video-column"/);
-  assert.match(css, /\.portfolio-hero-video-column\s*\{[^}]*width:\s*calc\(100% - min\(96px, 16%\)\)/);
-  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-video-column\s*\{\s*width:\s*max\(70%, calc\(94% - 132px\)\)/);
+  assert.match(css, /\.portfolio-hero-video-column\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-video-column\s*\{[^}]*width:\s*100%/);
 });
 
 test('the split hero becomes two columns at desktop widths', () => {
   const hero = fs.readFileSync('src/components/portfolio/PortfolioHero.tsx', 'utf8');
   const css = fs.readFileSync('src/app/globals.css', 'utf8');
-  assert.match(hero, /className="portfolio-hero-grid"/);
-  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.02fr\) minmax\(0, 0\.98fr\)/);
+  assert.match(hero, /portfolio-hero-grid/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.portfolio-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 0\.92fr\) minmax\(0, 1\.08fr\)/);
 });
 
 test('portfolio preview offset changes only the desktop video frame dimensions', () => {
   const hero = fs.readFileSync('src/components/portfolio/PortfolioHero.tsx', 'utf8');
   const player = fs.readFileSync('src/components/portfolio/PortfolioHeroVideo.tsx', 'utf8');
   const css = fs.readFileSync('src/app/globals.css', 'utf8');
-  assert.match(hero, /offsetLeft=\{cfg\.videoOffsetLeft\}/);
+  assert.match(hero, /offsetLeft=\{videoOffsetLeft\}/);
   assert.doesNotMatch(hero, /style=\{videoOffsetStyle\}/);
   assert.match(player, /className="portfolio-hero-video-frame/);
   assert.match(css, /@media \(min-width: 1280px\)[\s\S]*?width: calc\(100% \+ var\(--portfolio-video-offset\)\)/);

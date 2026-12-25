@@ -23,7 +23,7 @@ test('portfolio hero copy exposes clear-to-default controls without changing sto
   const manager = read('src/components/admin/PageHeroManager.tsx');
   assert.match(manager, /بازنشانی همهٔ متن‌ها/);
   assert.match(manager, /حذف متن سفارشی و بازگشت به پیش‌فرض/);
-  assert.match(manager, /patch\(\{ eyebrowFa: "", titleFa: "", titleLine2Fa: "", subtitleFa: "" \}\)/);
+  assert.match(manager, /patch\(\{ kickerFa: "", eyebrowFa: "", titleFa: "", titleLine2Fa: "", subtitleFa: "", badgeFa: "", indexFa: "" \}\)/);
   assert.match(manager, /onClick=\{\(\) => setCta\(\{ \.\.\.cta, labelFa: "", href: "" \}\)\}/);
 });
 

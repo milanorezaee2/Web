@@ -91,10 +91,13 @@ test("the hero renders the panel's labels and honours the halo switch", () => {
 
 test("the hero headline has an entrance effect the panel can pick", () => {
   assert.deepEqual(pages.HERO_TEXT_EFFECTS.map((entry) => entry.id), ["fade", "rise", "blur", "slide", "reveal", "none"]);
-  /* Absent keeps the shipped look; a saved choice survives; nonsense is dropped. */
-  assert.equal(pages.resolvePages({}).academy.hero.textEffect, undefined);
+  /* The academy ships with «پرده» so its copy cascades in; the portfolio keeps
+     the fade default until the panel picks something else. */
+  assert.equal(pages.resolvePages({}).academy.hero.textEffect, "reveal");
+  assert.equal(pages.resolvePages({}).portfolio.hero.textEffect, undefined);
   assert.equal(pages.resolvePages({ academy: { hero: { textEffect: "reveal" } } }).academy.hero.textEffect, "reveal");
-  assert.equal(pages.resolvePages({ academy: { hero: { textEffect: "explode" } } }).academy.hero.textEffect, undefined);
+  /* An unknown value falls back to the page's shipped effect, not to nothing. */
+  assert.equal(pages.resolvePages({ academy: { hero: { textEffect: "explode" } } }).academy.hero.textEffect, "reveal");
   /* Both heroes render it through the one helper. */
   assert.match(academySource(), /heroTextEffect\(pages\.academy\.hero\.textEffect\)/);
   assert.match(read("src/components/portfolio/PortfolioHero.tsx"), /heroTextEffect\(copy\?\.effect\)/);
