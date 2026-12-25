@@ -8,13 +8,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Dump full headers
+      - name: Which responder answers?
         run: |
           B="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site"
-          dump() {
-            echo "======== $1"
-            curl -sS -D - -o /dev/null "$1" | tr -d '\r' | sed 's/^/  /'
-          }
-          OUT=$( { dump "$B/"; dump "$B/images/pattern-silk.jpg"; dump "$B/assets/does-not-exist.js"; } 2>&1 )
-          echo "$OUT"
-          echo "::error::$(echo "$OUT" | tr '\n' '|' | head -c 900)"
+          for p in "/api/probe" "/" "/images/pattern-silk.jpg"; do
+            CT=$(curl -sS -o /tmp/b -D /tmp/h "$B$p"; grep -i '^content-type' /tmp/h | tr -d '\r' | head -1)
+            XV=$(grep -i '^x-live-source' /tmp/h | tr -d '\r' | head -1)
+            CODE=$(head -1 /tmp/h | tr -d '\r')
+            BODY=$(head -c 80 /tmp/b | tr '\n' ' ')
+            echo "::error::path=$p | $CODE | $CT | ${XV:-no-x-live-source} | body=$BODY"
+          done
