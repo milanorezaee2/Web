@@ -8,16 +8,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Check the Supabase live mirror
+      - name: Check pages, assets, media and SPA routes
         run: |
-          U="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site/"
-          R="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site/robots.txt"
-          for url in "$U" "$R"; do
-            echo "=== $url"
-            curl -sS -D /tmp/h -o /tmp/b "$url" || true
-            grep -iE '^(HTTP|content-type|x-live-source)' /tmp/h || true
-            echo "--- body:"; head -c 700 /tmp/b || true; echo
-            MSG=$(head -c 300 /tmp/b | tr '\n' ' ' | tr -d '"' )
-            CODE=$(grep -iE '^HTTP' /tmp/h | tail -1 | awk '{print $2}')
-            echo "::error::url=$url code=$CODE body=$MSG"
+          B="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site"
+          curl -sS -o /tmp/index.html "$B/"
+          JS=$(grep -o '/functions/v1/site/assets/[^"]*\.js' /tmp/index.html | head -1)
+          CSS=$(grep -o '/functions/v1/site/assets/[^"]*\.css' /tmp/index.html | head -1)
+          echo "js=$JS"; echo "css=$CSS"
+          for p in "/" "/fa/portfolio" "/en/academy" "$JS" "$CSS" "/images/pattern-silk.jpg" "/robots.txt"; do
+            [ -z "$p" ] && continue
+            CT=$(curl -sS -o /dev/null -D - "$B$p" | grep -i '^content-type' | head -1 | tr -d '\r')
+            CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$B$p")
+            echo "::error::path=$p code=$CODE $CT"
           done
