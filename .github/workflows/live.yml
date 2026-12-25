@@ -1,0 +1,69 @@
+name: Live build (published branch)
+
+# Builds the SPA for a sub-path and force-pushes the small result (index.html +
+# hashed assets) to the `live` branch. The Supabase edge function `site` serves
+# that branch through the URL
+#   https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site/
+# so every push to main is visible online seconds later, with no GitHub Pages
+# site needed. Media (images/videos/fonts) is served straight from `main`/dist.
+#
+# The Pages workflow stays in place: once Pages is enabled on this repo, it
+# deploys too. Whichever comes first, nothing here has to change.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-build
+  cancel-in-progress: true
+
+env:
+  LIVE_BASE: /functions/v1/site/
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build for the live sub-path
+        run: npx vite build --base="$LIVE_BASE"
+
+      - name: Stage the published branch (no media — those come from main/dist)
+        run: |
+          set -eux
+          rm -rf live-out
+          mkdir -p live-out
+          cp dist/index.html live-out/index.html
+          cp dist/index.html live-out/404.html
+          cp -a dist/assets live-out/assets
+          for f in robots.txt sitemap.xml; do
+            [ -f "dist/$f" ] && cp "dist/$f" "live-out/$f" || true
+          done
+          du -sh live-out
+
+      - name: Publish to the `live` branch
+        run: |
+          set -eux
+          cd live-out
+          git init -q
+          git checkout -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "live build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live:live
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
