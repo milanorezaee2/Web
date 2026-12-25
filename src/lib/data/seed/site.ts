@@ -54,19 +54,7 @@ export const financialConfig = {
 };
 
 export const portfolioHero: PortfolioHeroSettings = {
-  instructorCardVisible: true,
-  instructorCardStyle: "invisible",
-  instructorAvatarShape: "circle",
-  instructorCardSize: "sm",
-  videoOffsetLeft: 100,
-  eyebrowFa: "روایت یک نگاه، از نقش تا فضا",
-  eyebrowEn: "A creative practice, from pattern to space",
-  titleLine1Fa: "از یک نقش،",
-  titleLine1En: "From a pattern,",
-  titleLine2Fa: "به یک جهان.",
-  titleLine2En: "a world unfolds.",
-  descFa: "در مرز میان هنر و زندگی؛ مجموعه‌ای از پترن‌ها، بافت‌ها و فضاها. با نگاه طراح آشنا شوید و مسیر شکل‌گیری ایده‌ها را در آثار آتلیه رزی دنبال کنید.",
-  descEn: "Where art meets everyday life. Explore a collection of patterns, textures and spaces, meet the designer, and follow ideas as they take shape at Rosie Atelier.",
+  videoOffsetLeft: 0,
 };
 
 export const portfolioCategories: Category[] = [RAZIEH_TEXTILE_CATEGORY];

@@ -15,6 +15,16 @@ A dedicated `PortfolioHero` replaces the generic listing-page hero only on `/[lo
 - Preview: existing `/videos/academy/preview.mp4`, reused as the site's available preview (16.4 seconds). This is not presented as a newly produced instructor introduction.
 - Instructor image: existing CMS avatar. In the seed data this is the abstract artwork `/images/education/e01.jpg`, not a verified portrait. A real instructor photo must be uploaded to that profile to replace it; no invented portrait was generated.
 
+## Update — instructor card removed
+
+The ivory instructor card described above no longer exists: the redesigned hero
+keeps only the film frame, and the founder's presentation lives in the intro
+dossier (`PortfolioIntro`, edited via «مدیریت صفحه‌ها → بخش‌ها و محتوا»). The
+admin «ظاهر هیرو» tab now edits only the video frame offset, and
+`PortfolioHeroSettings` was reduced to `videoOffsetLeft` — hero copy is owned
+solely by `pages.portfolio.hero` with `PORTFOLIO_HERO_BUILTIN_COPY` as the
+built-in floor.
+
 ## Checks
 
 - `node --test tests/*.test.mjs`: 17 passing tests.

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { PortfolioHeroSettings } from "@/lib/types";
 
 /**
  * Page-level settings for the two public pages.
@@ -39,6 +40,9 @@ export interface PageHeroSettings {
   /** Optional overrides — empty means "use the built-in copy". */
   eyebrowFa?: string;
   eyebrowEn?: string;
+  /** برچسب کوچک بالای تیتر — empty keeps the shipped one. */
+  kickerFa?: string;
+  kickerEn?: string;
   titleFa?: string;
   titleEn?: string;
   /**
@@ -49,6 +53,18 @@ export interface PageHeroSettings {
   titleLine2En?: string;
   subtitleFa?: string;
   subtitleEn?: string;
+  /** Rail badge + index chip beside the hero rail; empty keeps the shipped label. */
+  badgeFa?: string;
+  badgeEn?: string;
+  indexFa?: string;
+  indexEn?: string;
+  /** Academy-only hero lists — stat labels and perk labels/descriptions, in slot order. */
+  statLabelsFa?: string[];
+  statLabelsEn?: string[];
+  perkLabelsFa?: string[];
+  perkLabelsEn?: string[];
+  perkDescsFa?: string[];
+  perkDescsEn?: string[];
   /**
    * هالهٔ نور — a soft halo behind the headline. Absent means the shipped
    * look: on for both heroes. `false` switches it off without touching text.
@@ -182,8 +198,28 @@ export interface PageSettings {
 
 export type PagesSettings = Record<PageKey, PageSettings>;
 
+/**
+ * The portfolio hero's shipped copy — the single built-in floor for its
+ * headline. «مدیریت صفحه‌ها → هیرو سینمایی» overrides it through
+ * `pages.portfolio.hero`; nothing else stores a second copy of this text.
+ */
+export const PORTFOLIO_HERO_BUILTIN_COPY = {
+  eyebrowFa: "روایت یک نگاه، از نقش تا فضا",
+  eyebrowEn: "A creative practice, from pattern to space",
+  kickerFa: "پترن، بافت و فضا",
+  kickerEn: "Pattern, texture & space",
+  titleLine1Fa: "از یک نقش،",
+  titleLine1En: "From a pattern,",
+  titleLine2Fa: "به یک جهان.",
+  titleLine2En: "a world unfolds.",
+  descFa:
+    "در مرز میان هنر و زندگی؛ مجموعه‌ای از پترن‌ها، بافت‌ها و فضاها. با نگاه طراح آشنا شوید و مسیر شکل‌گیری ایده‌ها را در آثار آتلیه رزی دنبال کنید.",
+  descEn:
+    "Where art meets everyday life. Explore a collection of patterns, textures and spaces, meet the designer, and follow ideas as they take shape at Rosie Atelier.",
+} as const;
+
 export const PORTFOLIO_SECTIONS = [
-  { id: "intro", labelFa: "معرفی آتلیه و مدرس", labelEn: "Studio introduction" },
+  { id: "intro", labelFa: "معرفی بنیان‌گذار", labelEn: "Founder introduction" },
   { id: "works", labelFa: "آثار و پروژه‌ها", labelEn: "Works & projects" },
   { id: "trust", labelFa: "نوار اعتماد (کارفرما و حوزه)", labelEn: "Clients & disciplines strip" },
   { id: "academy", labelFa: "پل آکادمی", labelEn: "Academy bridge" },
@@ -253,6 +289,8 @@ export const DEFAULT_PAGES: PagesSettings = {
       titleEn: "",
       subtitleFa: "",
       subtitleEn: "",
+      /* آکادمی با «پرده» باز می‌شود تا کپی به‌صورت پلکانی وارد شود. */
+      textEffect: "reveal",
     },
     previewFilms: [],
     /* The guarantee strip ships hidden; the panel can switch it back on. */
@@ -277,6 +315,15 @@ function clampInterval(value: unknown, fallback: number): number {
 
 function normalizeText(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** Short label lists (hero stats/perks): positions are kept so slot N stays slot N. */
+function normalizeLabelList(value: unknown, max = 4): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const list = value
+    .map((entry) => (typeof entry === "string" ? entry.trim().slice(0, 80) : ""))
+    .slice(0, max);
+  return list.some(Boolean) ? list : undefined;
 }
 
 function normalizeSlides(slides: unknown, fallback: PageHeroSlide[]): PageHeroSlide[] {
@@ -492,23 +539,50 @@ function normalizePage(page: unknown, defaults: PageSettings, vocabulary: readon
       film: normalizeHeroFilm(hero.film),
       eyebrowFa: normalizeText(hero.eyebrowFa),
       eyebrowEn: normalizeText(hero.eyebrowEn),
+      kickerFa: normalizeText(hero.kickerFa),
+      kickerEn: normalizeText(hero.kickerEn),
       titleFa: normalizeText(hero.titleFa),
       titleEn: normalizeText(hero.titleEn),
       titleLine2Fa: normalizeText(hero.titleLine2Fa),
       titleLine2En: normalizeText(hero.titleLine2En),
       subtitleFa: normalizeText(hero.subtitleFa),
       subtitleEn: normalizeText(hero.subtitleEn),
+      badgeFa: normalizeText(hero.badgeFa),
+      badgeEn: normalizeText(hero.badgeEn),
+      indexFa: normalizeText(hero.indexFa),
+      indexEn: normalizeText(hero.indexEn),
+      statLabelsFa: normalizeLabelList(hero.statLabelsFa),
+      statLabelsEn: normalizeLabelList(hero.statLabelsEn),
+      perkLabelsFa: normalizeLabelList(hero.perkLabelsFa),
+      perkLabelsEn: normalizeLabelList(hero.perkLabelsEn),
+      perkDescsFa: normalizeLabelList(hero.perkDescsFa),
+      perkDescsEn: normalizeLabelList(hero.perkDescsEn),
       /* Off is the only value worth storing; absent keeps the shipped glow. */
       ...(hero.glow === false ? { glow: false } : {}),
       primaryCta: normalizeCta(hero.primaryCta),
       secondaryCta: normalizeCta(hero.secondaryCta),
       ...(HERO_TEXT_EFFECTS.some((entry) => entry.id === hero.textEffect)
         ? { textEffect: hero.textEffect as HeroTextEffect }
-        : {}),
+        : defaults.hero.textEffect
+          ? { textEffect: defaults.hero.textEffect }
+          : {}),
     },
     previewFilms: normalizePreviewFilms(raw.previewFilms),
     sections: normalizeSections(raw.sections, vocabulary, defaults.sections),
   };
+}
+
+/**
+ * The portfolio hero's persisted settings, normalised to what the page actually
+ * reads. Documents saved before the hero redesign still carry instructor-card
+ * and text fields; they are dropped here so the stored shape stays honest.
+ */
+export function resolvePortfolioHero(settings?: Partial<PortfolioHeroSettings> | null): PortfolioHeroSettings {
+  const raw = (settings ?? {}) as Record<string, unknown>;
+  const offset = typeof raw.videoOffsetLeft === "number" && Number.isFinite(raw.videoOffsetLeft)
+    ? Math.min(200, Math.max(0, Math.round(raw.videoOffsetLeft)))
+    : 0;
+  return { videoOffsetLeft: offset };
 }
 
 /** Always returns a complete, ordered settings object. Never throws. */

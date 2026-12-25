@@ -28,6 +28,7 @@ import { LibraryManager } from "@/components/admin/LibraryManager";
 import {
   resolveHeroFilm,
   resolvePages,
+  resolvePortfolioHero,
   type PageHeroFilm,
   type PageHeroSettings,
   type PageKey,
@@ -124,6 +125,8 @@ export function PagesManager({
       return resolveHeroFilm(pages, "portfolio", {
         src: "/videos/academy/preview.mp4",
         poster: "/images/portfolios/pf-process.jpg",
+        captionFa: "فیلم آتلیه",
+        captionEn: "Studio film",
       });
     }
     const published = publicEducationItems(data.education ?? []);
@@ -174,7 +177,6 @@ export function PagesManager({
   };
 
   const tabsFor = (id: PageKey): TabDef[] => {
-    const state = pages[id];
     const f = facts(id);
     const list: TabDef[] = [
       {
@@ -201,8 +203,8 @@ export function PagesManager({
     if (id === "portfolio") {
       list.push({
         id: "style",
-        label: "ظاهر و مدرس",
-        hint: state.hero.slides.length ? "کارت مدرس و قاب فیلم" : "قاب و کارت مدرس",
+        label: "ظاهر هیرو",
+        hint: "جایگاه قاب فیلم",
         icon: <Palette className="h-[14px] w-[14px]" />,
       });
     }
@@ -506,11 +508,17 @@ export function PagesManager({
               </>
             )}
 
-            {/* ظاهر و مدرس — فقط پورتفولیو */}
+            {/* ظاهر هیرو — جایگاه قاب فیلم؛ فقط پورتفولیو */}
             {tab === "style" && page === "portfolio" && (
               <PortfolioHeroManager
-                settings={data.portfolioHero ?? defaultPortfolioHero}
-                onChange={(portfolioHero: PortfolioHeroSettings) => update({ portfolioHero })}
+                settings={resolvePortfolioHero(data.portfolioHero)}
+                onChange={(portfolioHero: PortfolioHeroSettings) => update({ portfolioHero: resolvePortfolioHero(portfolioHero) })}
+                film={{
+                  src: liveFilm.src,
+                  poster: liveFilm.poster,
+                  captionFa: liveFilm.captionFa,
+                  captionEn: liveFilm.captionEn,
+                }}
               />
             )}
 
@@ -528,7 +536,7 @@ export function PagesManager({
           {tab === "style" && page === "academy" && (
             <div className="flex items-start gap-2 rounded-xl border border-[#e3e8ef] bg-white px-4 py-3 text-[11.5px] text-muted">
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#b1842c]" />
-              کارت مدرس و قاب فیلم مخصوص صفحهٔ پورتفولیو است؛ محتوای آکادمی از تب‌های هیرو، فیلم‌ها و بخش‌ها مدیریت می‌شود.
+              جایگاه قاب فیلم مخصوص صفحهٔ پورتفولیو است؛ محتوای آکادمی از تب‌های هیرو، فیلم‌ها و بخش‌ها مدیریت می‌شود.
             </div>
           )}
         </section>

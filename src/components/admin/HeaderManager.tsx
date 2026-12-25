@@ -43,7 +43,10 @@ export function HeaderManager({ data, update }: { data: SiteContent; update: (pa
 
       <section className="space-y-4 rounded-2xl border border-[#e3e8ef] bg-white p-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-16 min-w-[190px] items-center justify-center rounded-lg bg-[#111a19] px-4"><Logo motion tone="photo" name={content.brandName} studio={content.brandStudio} ariaLabel={`${content.brandName}${content.brandStudio}`} className="text-[17px]" /></div>
+          <div className="header-logo-frame relative flex h-16 min-w-[190px] items-center justify-center rounded-lg bg-[#111a19] px-4">
+            <div className="header-logo-pill" />
+            <Logo motion tone="photo" name={content.brandName} studio={content.brandStudio} ariaLabel={`${content.brandName}${content.brandStudio}`} className="text-[17px]" />
+          </div>
           <div className="min-w-0 flex-1"><p className="text-xs font-semibold">پیش‌نمایش زندهٔ لوگوموشن هدر</p><p className="mt-1 text-[10px] leading-relaxed text-muted">R در قاب مرکز می‌شود، یک ثانیه مکث می‌کند و به جایگاه هدر می‌رود؛ بعد حروف نام ظاهر می‌شوند.</p><p className="mt-1 break-all text-[10px] text-muted" dir="ltr">فایل لوگوی انتخاب‌شده: {content.photoLogoSrc || "هیچ‌کدام"}</p>{content.photoLogoSrc && content.photoLogoSrc !== DEFAULT_HEADER_CONTENT.photoLogoSrc && <SiteImage src={content.photoLogoSrc} alt="پیش‌نمایش فایل انتخاب‌شده" width={120} height={32} className="mt-2 max-h-8 max-w-[120px] rounded bg-[#111a19] object-contain" />}</div>
           <button type="button" onClick={() => setMediaOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-[10px] font-medium hover:border-accent hover:text-accent"><ImageIcon className="h-3.5 w-3.5" />افزودن یا جایگزینی لوگو</button>
           <button type="button" disabled={!content.photoLogoSrc} onClick={() => patch({ photoLogoSrc: "" })} title="حذف لوگو از هدر" aria-label="حذف لوگو از هدر" className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-[10px] text-red-600 hover:bg-red-50 disabled:opacity-40"><Trash2 className="h-3.5 w-3.5" />حذف</button>

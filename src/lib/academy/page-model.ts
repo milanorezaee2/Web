@@ -63,6 +63,12 @@ export function createAcademyPageModel({
   const heroTitleOverride = (locale === "fa" ? pages.academy.hero.titleFa : pages.academy.hero.titleEn) ?? "";
   const heroTitleLine2Override = (locale === "fa" ? pages.academy.hero.titleLine2Fa : pages.academy.hero.titleLine2En) ?? "";
   const heroSubtitleOverride = (locale === "fa" ? pages.academy.hero.subtitleFa : pages.academy.hero.subtitleEn) ?? "";
+  /* Rail badge + index chip and the hero stat/perk labels — panel overrides win. */
+  const heroRailBadge = (isFA ? pages.academy.hero.badgeFa : pages.academy.hero.badgeEn) || (isFA ? "آتلیه رزی · آکادمی" : "Rosie Atelier · Academy");
+  const heroRailIndex = (isFA ? pages.academy.hero.indexFa : pages.academy.hero.indexEn) || "01 / SCHOOL";
+  const heroStatLabels = isFA ? pages.academy.hero.statLabelsFa : pages.academy.hero.statLabelsEn;
+  const heroPerkLabels = isFA ? pages.academy.hero.perkLabelsFa : pages.academy.hero.perkLabelsEn;
+  const heroPerkDescs = isFA ? pages.academy.hero.perkDescsFa : pages.academy.hero.perkDescsEn;
   const heroTitleLine1 = heroTitleOverride || (isFA ? "آکادمی آتلیه رزی" : "Rosie Atelier Academy");
   const heroTitleLine2 = heroTitleLine2Override || (isFA ? "یاد بگیر، بساز، بفروش." : "Learn, Build, Publish.");
   const academyHeroHeight: CSSProperties = {
@@ -189,7 +195,7 @@ export function createAcademyPageModel({
     { value: n(stats.lessons), label: isFA ? "درس" : "Lessons" },
     { value: n(Math.round(stats.minutes / 60)), label: isFA ? "ساعت آموزش" : "Hours" },
     ...(stats.students > 0 ? [{ value: n(stats.students), label: isFA ? "دانشجو" : "Students" }] : []),
-  ];
+  ].map((stat, index) => (heroStatLabels?.[index] ? { ...stat, label: heroStatLabels[index] } : stat));
 
   const perks = [
     {
@@ -212,7 +218,11 @@ export function createAcademyPageModel({
       label: isFA ? `${n(stats.instructors)} مدرس` : `${n(stats.instructors)} instructors`,
       desc: isFA ? "مدرسان و متخصصان آکادمی" : "Academy instructors & specialists",
     },
-  ];
+  ].map((perk, index) => ({
+    ...perk,
+    label: heroPerkLabels?.[index] || perk.label,
+    desc: heroPerkDescs?.[index] || perk.desc,
+  }));
 
   const whyCards = [
     {
@@ -365,6 +375,7 @@ export function createAcademyPageModel({
   return {
     locale, site, d, isFA, banners, pages, academySlides, show, copy, editorialHeading,
     heroEyebrowOverride, heroSubtitleOverride, heroTitleLine1, heroTitleLine2,
+    heroRailBadge, heroRailIndex,
     academyHeroHeight, heroGlow, primaryCta, secondaryCta, textEffect, stats,
     clientItems, featured, featuredVideo, worksPreview, heroVideo, heroVideoPoster, heroFilmCaption,
     galleryEntries, liveEvent, n, cats, initialCategory, books, featuredLessons,

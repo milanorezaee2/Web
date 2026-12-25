@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/Button";
 import { Field, Input, Select } from "@/components/ui/Input";
 import { MediaUploadControl } from "@/components/admin/MediaUploadControl";
 import { HeroFilmEditor, FilmSourceBadge, type FilmDraft } from "@/components/admin/HeroFilmEditor";
-import { HERO_TEXT_EFFECTS, heroTextEffect } from "@/lib/page-settings";
+import { HERO_TEXT_EFFECTS, heroTextEffect, PORTFOLIO_HERO_BUILTIN_COPY } from "@/lib/page-settings";
 import { AdminAcademyHeroPreview } from "@/components/admin/AdminAcademyHeroPreview";
 import { PortfolioHeroVideo } from "@/components/portfolio/PortfolioHeroVideo";
 import { CinematicBackdrop } from "@/components/ui/CinematicBackdrop";
@@ -177,7 +177,7 @@ export function PageHeroManager({
   page: "portfolio" | "academy";
   /** The clip this hero actually plays when nothing is chosen. */
   liveFilm?: ResolvedHeroFilm;
-  /** Typography and film framing already configured in the portfolio style tab. */
+  /** Film framing configured in the portfolio style tab (video offset). */
   portfolioSettings?: PortfolioHeroSettings;
   /** Other films already in the page's library, offered as one-click presets. */
   filmOptions?: { id: string; title: string; src: string; poster?: string }[];
@@ -188,6 +188,13 @@ export function PageHeroManager({
   const [advanced, setAdvanced] = useState(true);
 
   const patch = (value: Partial<PageHeroSettings>) => onChange({ ...hero, ...value });
+
+  /* Label lists keep their slot: index N always edits item N. */
+  const setHeroList = (key: "statLabelsFa" | "perkLabelsFa" | "perkDescsFa", index: number, value: string) => {
+    const current = [...(hero[key] ?? [])];
+    current[index] = value;
+    patch({ [key]: current } as Partial<PageHeroSettings>);
+  };
 
   const updateSlide = (index: number, value: Partial<PageHeroSlide>) => {
     patch({ slides: hero.slides.map((slide, i) => (i === index ? { ...slide, ...value } : slide)) });
@@ -232,10 +239,11 @@ export function PageHeroManager({
   const academyFilmPoster = hero.film?.poster || liveFilm?.poster || active?.src || "";
   const portfolioFilmSrc = hero.film?.src || liveFilm?.src || "/videos/academy/preview.mp4";
   const portfolioFilmPoster = hero.film?.poster || liveFilm?.poster || active?.src || "/images/portfolios/pf-process.jpg";
-  const portfolioEyebrow = (locale === "fa" ? hero.eyebrowFa : hero.eyebrowEn) || (locale === "fa" ? portfolioSettings?.eyebrowFa : portfolioSettings?.eyebrowEn) || "";
-  const portfolioTitleLine1 = (locale === "fa" ? hero.titleFa : hero.titleEn) || (locale === "fa" ? portfolioSettings?.titleLine1Fa : portfolioSettings?.titleLine1En) || "";
-  const portfolioTitleLine2 = (locale === "fa" ? hero.titleLine2Fa : hero.titleLine2En) || (locale === "fa" ? portfolioSettings?.titleLine2Fa : portfolioSettings?.titleLine2En) || "";
-  const portfolioSubtitle = (locale === "fa" ? hero.subtitleFa : hero.subtitleEn) || (locale === "fa" ? portfolioSettings?.descFa : portfolioSettings?.descEn) || "";
+  const portfolioEyebrow = (locale === "fa" ? hero.eyebrowFa : hero.eyebrowEn) || (locale === "fa" ? PORTFOLIO_HERO_BUILTIN_COPY.eyebrowFa : PORTFOLIO_HERO_BUILTIN_COPY.eyebrowEn);
+  const portfolioKicker = (locale === "fa" ? hero.kickerFa : hero.kickerEn) || (locale === "fa" ? PORTFOLIO_HERO_BUILTIN_COPY.kickerFa : PORTFOLIO_HERO_BUILTIN_COPY.kickerEn);
+  const portfolioTitleLine1 = (locale === "fa" ? hero.titleFa : hero.titleEn) || (locale === "fa" ? PORTFOLIO_HERO_BUILTIN_COPY.titleLine1Fa : PORTFOLIO_HERO_BUILTIN_COPY.titleLine1En);
+  const portfolioTitleLine2 = (locale === "fa" ? hero.titleLine2Fa : hero.titleLine2En) || (locale === "fa" ? PORTFOLIO_HERO_BUILTIN_COPY.titleLine2Fa : PORTFOLIO_HERO_BUILTIN_COPY.titleLine2En);
+  const portfolioSubtitle = (locale === "fa" ? hero.subtitleFa : hero.subtitleEn) || (locale === "fa" ? PORTFOLIO_HERO_BUILTIN_COPY.descFa : PORTFOLIO_HERO_BUILTIN_COPY.descEn);
   const portfolioSlides = hero.slides.filter((slide) => slide.src).map((slide) => ({
     src: slide.src,
     caption: (locale === "fa" ? slide.captionFa : slide.captionEn) || slide.captionFa || slide.captionEn,
@@ -519,21 +527,24 @@ export function PageHeroManager({
             {page === "portfolio" ? (
               <div className="mt-4 space-y-3">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {portfolioTextField("برچسب بالا", hero.eyebrowFa, (value) => patch({ eyebrowFa: value }), portfolioSettings?.eyebrowFa || "روایت یک نگاه، از نقش تا فضا")}
-                  {portfolioTextField("تیتر — خط اول", hero.titleFa, (value) => patch({ titleFa: value }), portfolioSettings?.titleLine1Fa || "از یک نقش،")}
+                  {portfolioTextField("برچسب بالای تیتر", hero.kickerFa, (value) => patch({ kickerFa: value }), PORTFOLIO_HERO_BUILTIN_COPY.kickerFa)}
+                  {portfolioTextField("برچسب بالا", hero.eyebrowFa, (value) => patch({ eyebrowFa: value }), PORTFOLIO_HERO_BUILTIN_COPY.eyebrowFa)}
+                  {portfolioTextField("تیتر — خط اول", hero.titleFa, (value) => patch({ titleFa: value }), PORTFOLIO_HERO_BUILTIN_COPY.titleLine1Fa)}
                   <Field label="تیتر — خط دوم سبزآبی">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder={portfolioSettings?.titleLine2Fa || "به یک جهان."} />
+                      <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder={PORTFOLIO_HERO_BUILTIN_COPY.titleLine2Fa} />
                       <button type="button" onClick={() => patch({ titleLine2Fa: "" })} disabled={!hero.titleLine2Fa} aria-label="پاک‌کردن خط دوم و بازگشت به پیش‌فرض" title="حذف متن سفارشی و بازگشت به پیش‌فرض" className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-[10px] text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-35">
                         <RotateCcw className="h-3 w-3" />پاک‌کردن
                       </button>
                     </div>
                   </Field>
-                  {portfolioTextField("زیرتیتر", hero.subtitleFa, (value) => patch({ subtitleFa: value }), portfolioSettings?.descFa || "توضیح کوتاه هیرو")}
+                  {portfolioTextField("زیرتیتر", hero.subtitleFa, (value) => patch({ subtitleFa: value }), PORTFOLIO_HERO_BUILTIN_COPY.descFa)}
+                  {portfolioTextField("برچسب کناری ریل", hero.badgeFa, (value) => patch({ badgeFa: value }), "آتلیه رزی · آثار منتخب")}
+                  {portfolioTextField("برچسب شماره ریل", hero.indexFa, (value) => patch({ indexFa: value }), "۰۱")}
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f7f8fa] px-3 py-2">
                   <p className="text-[10.5px] leading-relaxed text-muted">فیلد خالی یعنی استفاده از متن پیش‌فرض فعلی. پاک‌کردن، محتوای اصلی را حذف نمی‌کند؛ فقط بازنویسی سفارشی را برمی‌گرداند.</p>
-                  <button type="button" onClick={() => patch({ eyebrowFa: "", titleFa: "", titleLine2Fa: "", subtitleFa: "" })} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium text-accent hover:bg-white">
+                  <button type="button" onClick={() => patch({ kickerFa: "", eyebrowFa: "", titleFa: "", titleLine2Fa: "", subtitleFa: "", badgeFa: "", indexFa: "" })} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium text-accent hover:bg-white">
                     <RotateCcw className="h-3 w-3" />بازنشانی همهٔ متن‌ها
                   </button>
                 </div>
@@ -543,18 +554,70 @@ export function PageHeroManager({
                 <Field label="برچسب بالا">
                   <Input value={hero.eyebrowFa ?? ""} onChange={(event) => patch({ eyebrowFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
                 </Field>
-                <Field label="تیتر — خط اول">
-                  <Input value={hero.titleFa ?? ""} onChange={(event) => patch({ titleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
+                <Field label="برچسب کادر بالای تیتر">
+                  <Input value={hero.titleFa ?? ""} onChange={(event) => patch({ titleFa: event.target.value })} placeholder="آکادمی آتلیه رزی" />
                 </Field>
-                <Field label="تیتر — خط دوم برجسته">
+                <Field label="تیتر اصلی">
                   <div className="flex min-w-0 items-center gap-1.5">
                     <Input value={hero.titleLine2Fa ?? ""} onChange={(event) => patch({ titleLine2Fa: event.target.value })} placeholder="یاد بگیر، بساز، بفروش." />
-                    <button type="button" onClick={() => patch({ titleLine2Fa: "" })} disabled={!hero.titleLine2Fa} aria-label="بازگشت خط دوم تیتر به متن پیش‌فرض" className="inline-flex h-9 shrink-0 items-center rounded-lg border border-border px-2 text-[10px] text-muted hover:border-accent hover:text-accent disabled:opacity-35"><RotateCcw className="h-3 w-3" /></button>
+                    <button type="button" onClick={() => patch({ titleLine2Fa: "" })} disabled={!hero.titleLine2Fa} aria-label="بازگشت تیتر به متن پیش‌فرض" className="inline-flex h-9 shrink-0 items-center rounded-lg border border-border px-2 text-[10px] text-muted hover:border-accent hover:text-accent disabled:opacity-35"><RotateCcw className="h-3 w-3" /></button>
                   </div>
                 </Field>
                 <Field label="زیرتیتر">
                   <Input value={hero.subtitleFa ?? ""} onChange={(event) => patch({ subtitleFa: event.target.value })} placeholder="مقدار پیش‌فرض" />
                 </Field>
+                <Field label="برچسب کناری ریل">
+                  <Input value={hero.badgeFa ?? ""} onChange={(event) => patch({ badgeFa: event.target.value })} placeholder="آتلیه رزی · آکادمی" />
+                </Field>
+                <Field label="برچسب شماره ریل">
+                  <Input value={hero.indexFa ?? ""} onChange={(event) => patch({ indexFa: event.target.value })} placeholder="01 / SCHOOL" />
+                </Field>
+                <div className="rounded-lg border border-border bg-[#fbfcfd] p-3 sm:col-span-2">
+                  <p className="mb-2 text-[12px] font-medium text-foreground">
+                    برچسب‌های آمار هیرو
+                    <span className="ms-1 font-normal text-muted">— خالی = متن پیش‌فرض</span>
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {["دوره", "درس", "ساعت آموزش", "دانشجو"].map((placeholder, index) => (
+                      <Input
+                        key={placeholder}
+                        value={hero.statLabelsFa?.[index] ?? ""}
+                        onChange={(event) => setHeroList("statLabelsFa", index, event.target.value)}
+                        placeholder={placeholder}
+                        className="text-xs"
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-border bg-[#fbfcfd] p-3 sm:col-span-2">
+                  <p className="mb-2 text-[12px] font-medium text-foreground">
+                    برچسب و توضیح مزایا
+                    <span className="ms-1 font-normal text-muted">— خالی = متن پیش‌فرض</span>
+                  </p>
+                  <div className="grid gap-2">
+                    {[
+                      { labelPh: "مثلاً ۴۲ درس", descPh: "درس‌های ساختارمند با تمرین عملی" },
+                      { labelPh: "مثلاً ۱۲۰ ساعت", descPh: "مدت اعلام‌شده درس‌های دوره‌های منتشرشده" },
+                      { labelPh: "مثلاً ۸ رویداد زنده", descPh: "ورکشاپ و وبینار با ظرفیت محدود" },
+                      { labelPh: "مثلاً ۶ مدرس", descPh: "مدرسان و متخصصان آکادمی" },
+                    ].map((perk, index) => (
+                      <div key={index} className="grid grid-cols-[1fr_2fr] items-center gap-2">
+                        <Input
+                          value={hero.perkLabelsFa?.[index] ?? ""}
+                          onChange={(event) => setHeroList("perkLabelsFa", index, event.target.value)}
+                          placeholder={perk.labelPh}
+                          className="text-xs"
+                        />
+                        <Input
+                          value={hero.perkDescsFa?.[index] ?? ""}
+                          onChange={(event) => setHeroList("perkDescsFa", index, event.target.value)}
+                          placeholder={perk.descPh}
+                          className="text-xs"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
                 <p className="text-[10.5px] leading-relaxed text-muted sm:col-span-2">
                   فیلد خالی = همان متن فعلی سایت. ویرایشگر روی متن هیروی صفحه اثر می‌گذارد.
                 </p>
@@ -682,15 +745,17 @@ export function PageHeroManager({
                         {portfolioEyebrow}
                       </p>
                     </div>
-                    <h1 className="mt-2 font-display text-[clamp(13px,2.6vw,21px)] leading-[1.2] tracking-tight">
-                      <span className={cn("block", textEffect.line(0).className)} style={textEffect.line(0).style}>{portfolioTitleLine1}</span>
-                      {portfolioTitleLine2 && (
-                        <span className={cn("mt-0.5 block text-[#8fd0c4]", textEffect.line(1).className)} style={textEffect.line(1).style}>
-                          {portfolioTitleLine2}
-                        </span>
-                      )}
+                    {portfolioKicker && (
+                      <p className={cn("mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#e4cba4]/45 bg-[#0d1512]/60 px-2 py-0.5 text-[8px] font-semibold text-[#e4cba4] sm:text-[9px]", textEffect.line(0).className)} style={textEffect.line(0).style}>
+                        <span className="h-1 w-1 rotate-45 bg-[#e4cba4]" aria-hidden />
+                        {portfolioKicker}
+                      </p>
+                    )}
+                    <h1 className={cn("mt-2 whitespace-nowrap font-display text-[clamp(13px,2.6vw,21px)] leading-[1.2] tracking-tight", textEffect.line(1).className)} style={textEffect.line(1).style}>
+                      {portfolioTitleLine1}
+                      {portfolioTitleLine2 && <span className="text-[#e4cba4]"> {portfolioTitleLine2}</span>}
                     </h1>
-                    <p className={cn("mt-2 line-clamp-3 text-[7px] leading-[1.6] text-white/70 sm:text-[8px]", textEffect.line(2).className)} style={textEffect.line(2).style}>
+                    <p className={cn("mt-2 line-clamp-3 text-[7px] leading-[1.6] text-white/70 sm:text-[8px]", textEffect.line(3).className)} style={textEffect.line(3).style}>
                       {portfolioSubtitle}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:mt-3">
@@ -730,13 +795,17 @@ export function PageHeroManager({
                 <div className="relative grid h-full grid-cols-[1.05fr_.95fr] items-center gap-2.5 p-3 text-white sm:gap-4 sm:p-5" dir="rtl">
                   <div className={cn("min-w-0", textEffect.wrapper)}>
                     <p className="text-[8px] font-semibold text-[#8fd0c4] sm:text-[9px]">
-                      {hero.eyebrowFa || "آکادمی"}
+                      {hero.eyebrowFa || "آموزش"}
                     </p>
-                    <h1 className={cn("mt-2 text-balance text-[clamp(14px,2.1vw,22px)] font-bold leading-[1.35]", textEffect.line(0).className)} style={textEffect.line(0).style}>
-                      <><span className="block">{hero.titleFa || "آکادمی آتلیه رزی"}</span><span className="mt-0.5 block text-[#e4cba4]">{hero.titleLine2Fa || "یاد بگیر، بساز، بفروش."}</span></>
+                    <p className={cn("mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#e4cba4]/45 bg-[#0d1512]/60 px-2 py-0.5 text-[8px] font-semibold text-[#e4cba4] sm:text-[9px]", textEffect.line(0).className)} style={textEffect.line(0).style}>
+                      <span className="h-1 w-1 rotate-45 bg-[#e4cba4]" aria-hidden />
+                      {hero.titleFa || "آکادمی آتلیه رزی"}
+                    </p>
+                    <h1 className={cn("mt-2 font-display text-[clamp(14px,2.6vw,22px)] font-bold leading-[1.2] tracking-tight text-[#e4cba4]", textEffect.line(1).className)} style={textEffect.line(1).style}>
+                      {hero.titleLine2Fa || "یاد بگیر، بساز، بفروش."}
                     </h1>
                     <p className={cn("mt-2 line-clamp-3 text-[8px] leading-[1.8] text-white/75 sm:text-[9px]", textEffect.line(1).className)} style={textEffect.line(1).style}>
-                      {hero.subtitleFa || "دوره‌های تخصصی طراحی پترن، ورکشاپ‌های زنده و وبینارهای حرفه‌ای — از مبانی تا عرضه بین‌المللی."}
+                      {hero.subtitleFa || "دوره‌های تخصصی طراحی پترن، ورکشاپ‌های زنده و وبینارهای حرفه‌ای، از مبانی تا عرضه بین‌المللی."}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       <span className="rounded-full bg-[#0f6d61] px-2.5 py-1 text-[8px] font-semibold text-white">
