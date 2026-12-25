@@ -1,4 +1,12 @@
-name: GitHub Pages static preview
+name: GitHub Pages
+
+# Publishes the built SPA to https://milanorezaee2.github.io/Web/
+#
+# Creating a GitHub Pages *site* is a repo-admin operation, so it cannot be done
+# by the connected automation token (or by GITHUB_TOKEN inside Actions): both get
+# 403 "Resource not accessible by integration". The build therefore runs on every
+# push, and the deploy runs as soon as a Pages site exists — no further change to
+# this workflow is needed once Pages is switched on.
 
 on:
   push:
@@ -12,19 +20,15 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_ready: ${{ steps.pages.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
-
-      # Creates the Pages site on the first run (build_type: workflow), so the
-      # deploy job below has somewhere to publish to.
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/setup-node@v4
         with:
@@ -33,26 +37,41 @@ jobs:
 
       - run: npm ci
 
-      # Project Pages is served from /<repo>/, so the bundle is rebuilt with that
-      # base. `dist/` (the cPanel deploy folder) is untouched in the repo: this
-      # build only exists inside the runner.
+      # Project Pages is served from /<repo>/, so the bundle is built with that
+      # base. `dist/` (the cPanel deploy folder) stays as committed: this build
+      # only exists inside the runner.
       - name: Build static bundle for the Pages sub-path
         run: npx vite build --base="/${{ github.event.repository.name }}/"
 
-      # Client-side routes (/fa/portfolio, /en/academy, ...) are answered by the
-      # SPA shell so deep links keep working on Pages.
-      - name: Add SPA fallback
+      - name: Add the SPA fallback (deep links like /Web/fa/portfolio)
+        run: cp dist/index.html dist/404.html
+
+      # Always downloadable from the run page — handy for a cPanel upload too.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: dist
+
+      - name: Is a GitHub Pages site enabled on this repo yet?
+        id: pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp dist/index.html dist/404.html
-          # keep the Pages artifact lean: no PHP/.htaccess files
-          rm -f dist/.htaccess api/.htaccess 2>/dev/null || true
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Build OK, deploy skipped::No Pages site on this repo yet. Turn on Settings → Pages → Source: GitHub Actions (one click) and every push publishes automatically."
+          fi
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.ready == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages_ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
