@@ -8,13 +8,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Which responder answers?
+      - name: Minimal function check
         run: |
           B="https://wspaerzwzejcyorrszga.supabase.co/functions/v1/site"
-          for p in "/api/probe" "/" "/images/pattern-silk.jpg"; do
-            CT=$(curl -sS -o /tmp/b -D /tmp/h "$B$p"; grep -i '^content-type' /tmp/h | tr -d '\r' | head -1)
-            XV=$(grep -i '^x-live-source' /tmp/h | tr -d '\r' | head -1)
-            CODE=$(head -1 /tmp/h | tr -d '\r')
-            BODY=$(head -c 80 /tmp/b | tr '\n' ' ')
-            echo "::error::path=$p | $CODE | $CT | ${XV:-no-x-live-source} | body=$BODY"
+          for p in "/alpha" "/beta"; do
+            curl -sS -o /tmp/b -D /tmp/h "$B$p"
+            echo "::error::path=$p | $(head -1 /tmp/h | tr -d '\r') | $(grep -i '^content-type' /tmp/h | tr -d '\r') | $(grep -i '^x-probe' /tmp/h | tr -d '\r') | body=$(head -c 90 /tmp/b | tr '\n' ' ')"
           done
