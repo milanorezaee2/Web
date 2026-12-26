@@ -50,3 +50,10 @@ test("admin payments tab reads the protected payments list (read-only)", () => {
   assert.match(panel, /fetch\("\/api\/admin\/payments"/);
   assert.doesNotMatch(panel, /method:\s*"(POST|PUT|PATCH|DELETE)"/);
 });
+
+test("payments CSV export is client-side, BOM-prefixed, and guards spreadsheet formulas", () => {
+  const panel = fs.readFileSync("src/components/admin/PaymentsPanel.tsx", "utf8");
+  assert.match(panel, /\\uFEFF/);
+  assert.match(panel, /\[=\+\\-@\\t\\r\]/);
+  assert.match(panel, /type: "text\/csv;charset=utf-8"/);
+});

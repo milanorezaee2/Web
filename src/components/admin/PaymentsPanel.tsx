@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { RefreshCw, Search } from "lucide-react";
+import { Download, RefreshCw, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** پرداخت‌های زرین‌پال از API ادمین (فقط خواندنی). */
@@ -38,6 +38,43 @@ function formatDate(value: string | null): string {
   if (!value) return "—";
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString("fa-IR");
+}
+
+/** خروجی CSV؛ سلول‌هایی که با = + - @ شروع شوند با ' بی‌خطر می‌شوند (تزریق فرمول در Excel). */
+function csvCell(value: string | number | null | undefined): string {
+  let text = value === null || value === undefined ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function downloadCsv(rows: PaymentRow[]) {
+  const header = [
+    "تاریخ", "نام", "ایمیل", "شناسه کاربر", "نشانی محتوا", "عنوان محتوا", "نوع",
+    "مبلغ (تومان)", "وضعیت", "کد پیگیری", "کد پرداخت (Authority)", "شناسه رزرو",
+  ];
+  const lines = rows.map((row) => [
+    row.paidAt ?? row.createdAt,
+    row.name,
+    row.email,
+    row.userId,
+    row.eventSlug,
+    row.eventTitle,
+    row.eventType ? TYPE_LABEL[row.eventType] ?? row.eventType : "",
+    row.amountToman,
+    STATUS_LABEL[row.status]?.label ?? row.status,
+    row.refId,
+    row.authority,
+    row.reservationId,
+  ].map(csvCell).join(","));
+  const csv = "\uFEFF" + [header.map(csvCell).join(","), ...lines].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `payments-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 
 function formatToman(value: number): string {
@@ -97,6 +134,16 @@ export function PaymentsPanel() {
             همه‌ی پرداخت‌های سایت از درگاه زرین‌پال (فقط خواندنی)
           </p>
         </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => downloadCsv(filtered)}
+            disabled={filtered.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-[12px] text-white disabled:opacity-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            دانلود CSV ({filtered.length.toLocaleString("fa-IR")})
+          </button>
         <button
           type="button"
           onClick={() => void load()}
@@ -105,6 +152,7 @@ export function PaymentsPanel() {
           <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
           بروزرسانی
         </button>
+        </div>
       </header>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
