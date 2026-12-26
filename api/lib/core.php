@@ -219,6 +219,17 @@ function ensure_schema(PDO $pdo): void
             updated_at BIGINT NOT NULL
         ){$mysqlSuffix}",
 
+        "CREATE TABLE IF NOT EXISTS rozie_payments (
+            authority VARCHAR(80) NOT NULL PRIMARY KEY,
+            reservation_id VARCHAR(64) NOT NULL,
+            event_slug VARCHAR(190) NOT NULL,
+            amount INT NOT NULL,
+            status VARCHAR(20) NOT NULL,
+            ref_id VARCHAR(64) NULL,
+            created_at VARCHAR(40) NOT NULL,
+            paid_at VARCHAR(40) NULL
+        ){$mysqlSuffix}",
+
         "CREATE TABLE IF NOT EXISTS rozie_rate_limits (
             rate_key VARCHAR(190) NOT NULL PRIMARY KEY,
             hits INT NOT NULL,
