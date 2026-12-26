@@ -8,11 +8,9 @@ import { categories, spaces } from "./base";
 import { artists } from "./artists";
 import { patterns, products } from "./catalog";
 import {
-  announcementBars,
   banners,
   collections,
   education,
-  homeSections,
   portfolios,
   seo,
   stories,
@@ -61,7 +59,7 @@ export const portfolioCategories: Category[] = [RAZIEH_TEXTILE_CATEGORY];
 
 export const seedContent: SiteContent = {
   productFamilies: DEFAULT_PRODUCT_FAMILIES,
-  categories, spaces, artists, patterns, products, portfolios, portfolioCategories, education, stories, collections, homeSections, banners, seo, hero, announcementBars, financialConfig, portfolioHero,
+  categories, spaces, artists, patterns, products, portfolios, portfolioCategories, education, stories, collections, banners, seo, hero, financialConfig, portfolioHero,
   portfolioProfile: DEFAULT_PORTFOLIO_PROFILE,
   headerContent: DEFAULT_HEADER_CONTENT,
   footerContent: DEFAULT_FOOTER_CONTENT,

@@ -39,6 +39,10 @@
     {
       "id": "seo",
       "label": "متادیتای SEO"
+    },
+    {
+      "id": "users",
+      "label": "کاربران"
     }
   ],
   "componentFiles": [
@@ -46,6 +50,7 @@
     "src/components/admin/AcademyManager.tsx",
     "src/components/admin/AdminAcademyHeroPreview.tsx",
     "src/components/admin/AdminApp.tsx",
+    "src/components/admin/AdminLoginView.tsx",
     "src/components/admin/BannersManager.tsx",
     "src/components/admin/FooterManager.tsx",
     "src/components/admin/HeaderManager.tsx",
@@ -67,6 +72,7 @@
     "src/components/admin/SocialMediaManager.tsx",
     "src/components/admin/TabRail.tsx",
     "src/components/admin/TestimonialsEditor.tsx",
+    "src/components/admin/UsersManager.tsx",
     "src/components/admin/WebinarAttendeesPanel.tsx"
   ],
   "referencedEndpoints": [

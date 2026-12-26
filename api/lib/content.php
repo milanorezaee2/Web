@@ -74,8 +74,6 @@ function normalize_stored_content($stored): array
     if (!is_array($site['spaces'] ?? null)) $site['spaces'] = [];
     if (!is_array($site['stories'] ?? null)) $site['stories'] = [];
     if (!is_array($site['collections'] ?? null)) $site['collections'] = [];
-    if (!is_array($site['homeSections'] ?? null)) $site['homeSections'] = [];
-    if (!is_array($site['announcementBars'] ?? null)) $site['announcementBars'] = [];
     if (!is_array($site['seo'] ?? null)) $site['seo'] = [];
     if (!is_array($site['hero'] ?? null)) $site['hero'] = [];
     $site['contact'] = resolve_contact_like_next($site['contact'] ?? null);

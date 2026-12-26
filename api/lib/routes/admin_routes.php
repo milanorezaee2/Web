@@ -33,7 +33,7 @@ function handle_admin_routes(string $method, string $subPath, array $query): ?Ro
             $body = json_decode((string)$raw, true);
             $requiredCollections = [
                 'productFamilies', 'categories', 'spaces', 'artists', 'patterns', 'products', 'portfolios',
-                'education', 'stories', 'collections', 'homeSections', 'banners', 'seo', 'announcementBars',
+                'education', 'stories', 'collections', 'banners', 'seo',
             ];
             $valid = is_array($body);
             if ($valid) {

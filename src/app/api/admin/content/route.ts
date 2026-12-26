@@ -94,7 +94,7 @@ export async function PUT(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as SiteContent | null;
   const requiredCollections: (keyof SiteContent)[] = [
     "productFamilies", "categories", "spaces", "artists", "patterns", "products", "portfolios",
-    "education", "stories", "collections", "homeSections", "banners", "seo", "announcementBars",
+    "education", "stories", "collections", "banners", "seo",
   ];
   if (
     !body
