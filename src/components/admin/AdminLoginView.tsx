@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Frame, Lock, Mail, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useAuth } from "@/components/providers/AppProviders";
+import { PasswordResetForm } from "@/components/admin/PasswordResetForm";
 
 function adminReturnPath(locale: string): string {
   const fallback = `/admin/${locale}`;
@@ -28,6 +29,10 @@ export function AdminLoginView({ initialLocale = "fa" }: { initialLocale?: strin
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // بعد از لینک بازیابی ایمیل: فرم تنظیم رمز جدید (بدون هدایت خودکار به پنل)
+  const [resetMode] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("reset") === "1",
+  );
 
   useEffect(() => {
     setLocale(initialLocale ?? "fa");
@@ -35,12 +40,22 @@ export function AdminLoginView({ initialLocale = "fa" }: { initialLocale?: strin
 
   // اگر ادمین وارد شده، به پنل هدایت شود
   useEffect(() => {
-    if (ready && user?.role === "admin") {
+    if (ready && user?.role === "admin" && !resetMode) {
       // A full same-origin navigation makes the browser send the freshly set
       // HttpOnly session cookie through preview proxies before middleware runs.
       window.location.replace(adminReturnPath(locale));
     }
-  }, [ready, user, locale]);
+  }, [ready, user, locale, resetMode]);
+
+  if (resetMode) {
+    return (
+      <PasswordResetForm
+        onDone={() => {
+          window.location.replace(`/admin/${locale}`);
+        }}
+      />
+    );
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

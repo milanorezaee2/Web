@@ -69,6 +69,7 @@
     "src/components/admin/PagePreviewFilmsEditor.tsx",
     "src/components/admin/PageSectionsEditor.tsx",
     "src/components/admin/PagesManager.tsx",
+    "src/components/admin/PasswordResetForm.tsx",
     "src/components/admin/PaymentsPanel.tsx",
     "src/components/admin/PortfolioEditorialManager.tsx",
     "src/components/admin/PortfolioExactPreview.tsx",

@@ -157,3 +157,11 @@ export async function signInWithGoogle(
   }
   return data?.url ? { ok: true, url: data.url } : { ok: false, error: "network" };
 }
+
+/** تنظیم رمز جدید برای نشست بازیابی فعلی. */
+export async function updatePassword(password: string): Promise<{ ok: boolean; error?: string }> {
+  if (!supabase) return { ok: false, error: "server_error" };
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { ok: false, error: error.message ?? "update_failed" };
+  return { ok: true };
+}

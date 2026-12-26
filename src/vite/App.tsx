@@ -41,6 +41,7 @@ import { t } from "@/lib/utils";
 const AdminApp = lazy(() =>
   import("@/components/admin/AdminApp").then((m) => ({ default: m.AdminApp })),
 );
+import { PasswordResetForm } from "@/components/admin/PasswordResetForm";
 const AdminLoginView = lazy(() =>
   import("@/components/admin/AdminLoginView").then((m) => ({ default: m.AdminLoginView })),
 );
@@ -474,6 +475,14 @@ function AdminGuard({ locale, children }: { locale: string; children: React.Reac
 function AdminPanelRoute() {
   const { locale = "fa" } = useParams();
   const loc: Locale = locale === "en" ? "en" : "fa";
+  // لینک بازیابی رمز از ایمیل: فرم تنظیم رمز جدید، قبل از نمایش پنل
+  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("reset") === "1") {
+    return (
+      <AdminShell locale={loc}>
+        <PasswordResetForm onDone={() => window.location.replace(`/admin/${loc}`)} />
+      </AdminShell>
+    );
+  }
   return (
     <AdminShell locale={loc} guard>
       <Suspense fallback={<AdminChunkFallback />}>

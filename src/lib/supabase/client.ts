@@ -35,6 +35,19 @@ export const supabase: SupabaseClient | null = supabaseConfigured
     })
   : null;
 
+/**
+ * لینک «بازیابی رمز» از ایمیل، کاربر را به صفحهٔ اصلی سایت می‌آورد. هر جا که
+ * Supabase نشست بازیابی را بپذیرد، کاربر را به فرم «رمز جدید» پنل مدیریت می‌فرستیم.
+ */
+if (supabase && typeof window !== "undefined") {
+  supabase.auth.onAuthStateChange((event) => {
+    if (event !== "PASSWORD_RECOVERY") return;
+    if (new URLSearchParams(window.location.search).get("reset") === "1") return;
+    window.location.replace("/admin/fa?reset=1");
+  });
+}
+
+
 /** نام جدول‌ها و باکت‌ها در یک جا — مطابق فایل migration */
 export const TABLES = {
   content: "rosie_content",
