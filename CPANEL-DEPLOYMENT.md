@@ -58,3 +58,17 @@ Test these addresses on the actual hosting domain:
 Also verify that direct requests to `api/config.php`, `api/seed/content.json`, and `api/storage/` are denied, and that uploaded private media is not publicly downloadable. If `/api/health` returns a database error, check the MySQL credentials, PHP PDO driver, database privileges, and `api/storage` permissions before changing application code.
 
 The local preview uses PHP-WASM and temporary SQLite; it does not verify the remote cPanel database or Apache configuration. Remote checks must be performed on the hosting account.
+
+## پرداخت زرین‌پال (تنظیم بعد از دریافت Merchant ID)
+
+جریان پرداخت در `api/lib/payments.php` است. تا وقتی `ZARINPAL_MERCHANT_ID` تنظیم نشود، پرداخت خودکار غیرفعال است و سایت مثل قبل کار می‌کند.
+
+روی cPanel یکی از این دو روش را انجام دهید؛ **کد پذیرنده را در Git یا فایل‌های مخزن نگذارید**:
+
+- در **Select PHP Version → Environment Variables** این متغیرها را اضافه کنید:
+  - `ZARINPAL_MERCHANT_ID` = کد ۳۶ کاراکتری زرین‌پال
+  - `ZARINPAL_SANDBOX` = `1` برای تست، و حذف یا `0` برای پرداخت واقعی
+  - `PUBLIC_SITE_URL` = `https://آدرس-سایت-شما` (اختیاری)
+- یا فقط روی سرور، در `api/config.php` همین کلیدها را اضافه کنید (این فایل را commit نکنید).
+
+آدرس بازگشت که باید در زرین‌پال ثبت شود: `https://آدرس-سایت-شما/api/payments/zarinpal/callback`

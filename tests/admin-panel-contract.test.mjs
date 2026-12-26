@@ -11,7 +11,7 @@ test("the migration preserves admin navigation, manager modules, and API contrac
 
 test("all existing admin sections and protected content APIs are in the parity baseline", () => {
   assert.deepEqual(baseline.navItems.map((item) => item.id), [
-    "dashboard", "intake", "education", "portfolios", "pages", "banners", "contact", "header", "footer", "seo",
+    "dashboard", "intake", "education", "portfolios", "pages", "banners", "contact", "header", "footer", "seo", "users",
   ]);
   assert.ok(baseline.componentFiles.includes("src/components/admin/AdminApp.tsx"));
   assert.ok(baseline.componentFiles.includes("src/components/admin/BannersManager.tsx"));

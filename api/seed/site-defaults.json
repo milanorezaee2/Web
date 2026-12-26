@@ -4185,88 +4185,6 @@
         ]
       }
     ],
-    "homeSections": [
-      {
-        "key": "hero",
-        "enabled": true,
-        "order": 1
-      },
-      {
-        "key": "discovery",
-        "enabled": true,
-        "order": 2
-      },
-      {
-        "key": "trending",
-        "enabled": true,
-        "order": 3
-      },
-      {
-        "key": "bestSellers",
-        "enabled": true,
-        "order": 4
-      },
-      {
-        "key": "newPatterns",
-        "enabled": true,
-        "order": 5
-      },
-      {
-        "key": "artists",
-        "enabled": true,
-        "order": 6
-      },
-      {
-        "key": "portfolios",
-        "enabled": true,
-        "order": 7
-      },
-      {
-        "key": "styles",
-        "enabled": true,
-        "order": 8
-      },
-      {
-        "key": "spaces",
-        "enabled": true,
-        "order": 9
-      },
-      {
-        "key": "exclusive",
-        "enabled": true,
-        "order": 10
-      },
-      {
-        "key": "projects",
-        "enabled": true,
-        "order": 11
-      },
-      {
-        "key": "education",
-        "enabled": true,
-        "order": 12
-      },
-      {
-        "key": "b2b",
-        "enabled": true,
-        "order": 13
-      },
-      {
-        "key": "custom",
-        "enabled": true,
-        "order": 14
-      },
-      {
-        "key": "stories",
-        "enabled": true,
-        "order": 15
-      },
-      {
-        "key": "newsletter",
-        "enabled": true,
-        "order": 16
-      }
-    ],
     "banners": [
       {
         "id": "banner-membership",
@@ -4549,28 +4467,6 @@
         }
       },
       {
-        "path": "/patterns",
-        "title": {
-          "fa": "پترن‌ها — آتلیه رزی",
-          "en": "Patterns — Rosie Atelier"
-        },
-        "description": {
-          "fa": "کتابخانه‌ی پترن‌های اورجینال با لایسنس تجاری برای سطح و فضا.",
-          "en": "A library of original patterns with commercial licenses for surface and space."
-        }
-      },
-      {
-        "path": "/shop",
-        "title": {
-          "fa": "فروشگاه — کاغذدیواری، پارچه، پرده، دکور",
-          "en": "Shop — Wallpaper, Fabric, Curtains, Décor"
-        },
-        "description": {
-          "fa": "کاغذدیواری، طراحی پارچه، پرده و اشیاء دکور با پترن‌های آتلیه رزی.",
-          "en": "Wallpaper, fabric design, curtains and décor objects with Rosie Atelier patterns."
-        }
-      },
-      {
         "path": "/portfolio",
         "title": {
           "fa": "پورتفولیو — آتلیه رزی",
@@ -4626,76 +4522,6 @@
         "pattern-dusty-bloom"
       ]
     },
-    "announcementBars": [
-      {
-        "id": "ab-live-webinar",
-        "kind": "live-webinar",
-        "enabled": false,
-        "message": {
-          "fa": "وبینار زنده!",
-          "en": "Live now!"
-        },
-        "href": "",
-        "ctaLabel": {
-          "fa": "ورود به رویداد",
-          "en": "Join now"
-        },
-        "bgColor": "#dc2626",
-        "textColor": "#ffffff",
-        "transition": "slide-down"
-      },
-      {
-        "id": "ab-webinar",
-        "kind": "webinar",
-        "enabled": false,
-        "message": {
-          "fa": "وبینار طراحی پترن — همین حالا ثبت‌نام کنید!",
-          "en": "Pattern design webinar — register now!"
-        },
-        "href": "/academy",
-        "ctaLabel": {
-          "fa": "ثبت‌نام",
-          "en": "Register"
-        },
-        "bgColor": "#1a1a2e",
-        "textColor": "#ffffff",
-        "transition": "slide-down"
-      },
-      {
-        "id": "ab-sale",
-        "kind": "sale",
-        "enabled": false,
-        "message": {
-          "fa": "حراجی ویژه — تا ۴۰٪ تخفیف روی همه محصولات!",
-          "en": "Special sale — up to 40% off all products!"
-        },
-        "href": "/shop",
-        "ctaLabel": {
-          "fa": "مشاهده تخفیف‌ها",
-          "en": "Shop sale"
-        },
-        "bgColor": "#b91c1c",
-        "textColor": "#ffffff",
-        "transition": "slide-down"
-      },
-      {
-        "id": "ab-custom",
-        "kind": "custom",
-        "enabled": false,
-        "message": {
-          "fa": "پیام سفارشی خود را اینجا بنویسید.",
-          "en": "Write your custom message here."
-        },
-        "href": "/",
-        "ctaLabel": {
-          "fa": "بیشتر بدانید",
-          "en": "Learn more"
-        },
-        "bgColor": "#1e2230",
-        "textColor": "#ffffff",
-        "transition": "fade"
-      }
-    ],
     "financialConfig": {
       "defaultCommissionPct": 30,
       "defaultArtistSharePct": 70,

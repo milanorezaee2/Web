@@ -956,12 +956,9 @@ export interface SiteContent {
   education: EducationItem[];
   stories: Story[];
   collections: Collection[];
-  homeSections: HomeSection[];
   banners: Banner[];
   seo: SeoMeta[];
   hero: HeroContent;
-  /** نوارهای اعلان قابل تنظیم از پنل ادمین */
-  announcementBars: AnnouncementBarConfig[];
   /** تنظیمات جامع مالی و کمیسیون‌های پلتفرم */
   financialConfig?: FinancialConfig;
   /** تنظیمات هیرو صفحه پورتفولیو */

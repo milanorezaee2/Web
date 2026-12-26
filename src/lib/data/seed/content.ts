@@ -356,10 +356,6 @@ export const collections: Collection[] = [
   { id: "col-evening-spaces", slug: "evening-spaces", title: L("فضاهای شبانه", "Evening Spaces"), description: L("کاغذدیواری لوکس، پرده مخمل و دکور با عمق فلزی.", "Luxury wallpaper, velvet curtains and décor with metallic depth."), cover: "/images/products/wallpaper-damask.jpg", patternIds: ["pattern-copper-damask", "pattern-arc-lattice", "pattern-lapis-eslimi"], productIds: ["product-wallpaper-copper-damask", "product-curtain-copper-damask", "product-decor-atelier-lamp", "product-wallpaper-lapis-eslimi"] },
 ];
 
-export const homeSections: HomeSection[] = [
-  "hero", "discovery", "trending", "bestSellers", "newPatterns", "artists", "portfolios", "styles", "spaces", "exclusive", "projects", "education", "b2b", "custom", "stories", "newsletter",
-].map((key, i) => ({ key: key as HomeSection["key"], enabled: true, order: i + 1 }));
-
 /**
  * Shipped banners. They are the panel's starting set: one live example per
  * placement, each with the wording, palette and CTA the site actually renders.
@@ -524,57 +520,8 @@ export const banners: Banner[] = [
   },
 ];
 
-export const announcementBars: AnnouncementBarConfig[] = [
-  {
-    id: "ab-live-webinar",
-    kind: "live-webinar",
-    enabled: false,
-    message: L("وبینار زنده!", "Live now!"),
-    href: "",
-    ctaLabel: L("ورود به رویداد", "Join now"),
-    bgColor: "#dc2626",
-    textColor: "#ffffff",
-    transition: "slide-down",
-  },
-  {
-    id: "ab-webinar",
-    kind: "webinar",
-    enabled: false,
-    message: L("وبینار طراحی پترن — همین حالا ثبت‌نام کنید!", "Pattern design webinar — register now!"),
-    href: "/academy",
-    ctaLabel: L("ثبت‌نام", "Register"),
-    bgColor: "#1a1a2e",
-    textColor: "#ffffff",
-    transition: "slide-down",
-  },
-  {
-    id: "ab-sale",
-    kind: "sale",
-    enabled: false,
-    message: L("حراجی ویژه — تا ۴۰٪ تخفیف روی همه محصولات!", "Special sale — up to 40% off all products!"),
-    href: "/shop",
-    ctaLabel: L("مشاهده تخفیف‌ها", "Shop sale"),
-    bgColor: "#b91c1c",
-    textColor: "#ffffff",
-    transition: "slide-down",
-  },
-  {
-    id: "ab-custom",
-    kind: "custom",
-    enabled: false,
-    message: L("پیام سفارشی خود را اینجا بنویسید.", "Write your custom message here."),
-    href: "/",
-    ctaLabel: L("بیشتر بدانید", "Learn more"),
-    bgColor: "#1e2230",
-    textColor: "#ffffff",
-    transition: "fade",
-  },
-];
-
 export const seo: SeoMeta[] = [
   { path: "/", title: L("آتلیه رزی — پترن، کاغذدیواری، پارچه و دکور", "Rosie Atelier — Pattern, Wallpaper, Fabric & Décor"), description: L("پترن‌های اورجینال برای کاغذدیواری، طراحی پارچه، پرده و دکور — با طراحان مستقل.", "Original patterns for wallpaper, fabric design, curtains and décor — with independent designers.") },
-  { path: "/patterns", title: L("پترن‌ها — آتلیه رزی", "Patterns — Rosie Atelier"), description: L("کتابخانه‌ی پترن‌های اورجینال با لایسنس تجاری برای سطح و فضا.", "A library of original patterns with commercial licenses for surface and space.") },
-  { path: "/shop", title: L("فروشگاه — کاغذدیواری، پارچه، پرده، دکور", "Shop — Wallpaper, Fabric, Curtains, Décor"), description: L("کاغذدیواری، طراحی پارچه، پرده و اشیاء دکور با پترن‌های آتلیه رزی.", "Wallpaper, fabric design, curtains and décor objects with Rosie Atelier patterns.") },
   { path: "/portfolio", title: L("پورتفولیو — آتلیه رزی", "Portfolio — Rosie Atelier"), description: L("پروژه‌های اجراشده: کاغذدیواری، پرده و دکور در فضاهای واقعی.", "Realised projects: wallpaper, curtains and décor in real spaces.") },
   { path: "/academy", title: L("آکادمی — آتلیه رزی", "Academy — Rosie Atelier"), description: L("آموزش طراحی پترن از مبانی تا کاغذدیواری و پارچه.", "Pattern design education from foundations to wallpaper and textile.") },
 ];

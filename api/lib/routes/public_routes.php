@@ -5,6 +5,7 @@ require_once dirname(__DIR__) . '/content.php';
 require_once dirname(__DIR__) . '/reservations.php';
 require_once dirname(__DIR__) . '/media.php';
 require_once dirname(__DIR__) . '/auth.php';
+require_once dirname(__DIR__) . '/payments.php';
 
 function empty_404_response(): RosieHttpResponse
 {
@@ -53,6 +54,9 @@ function book_access_info(array $book, array $allReservations, ?array $session):
 
 function handle_public_routes(string $method, string $subPath, array $query): ?RosieHttpResponse
 {
+    $paymentResponse = handle_payment_routes($method, $subPath, $query);
+    if ($paymentResponse !== null) return $paymentResponse;
+
     if ($subPath === '/health' && $method === 'GET') {
         return RosieHttpResponse::json([
             'ok' => true,
@@ -145,7 +149,10 @@ function handle_public_routes(string $method, string $subPath, array $query): ?R
         $granted = !empty($r['accessGranted']);
         $paymentDue = $type !== 'course' ? !$granted : (!$free && !$granted);
         $checkout = null;
-        if ($paymentDue) {
+        if ($paymentDue && zarinpal_enabled()) {
+            // پرداخت خودکار زرین‌پال: مبلغ در سرور محاسبه می‌شود.
+            $checkout = '/api/payments/zarinpal/start?reservation=' . rawurlencode((string)$r['id']);
+        } elseif ($paymentDue) {
             $gatewayUrl = is_string($content['payment']['gatewayUrl'] ?? null) ? $content['payment']['gatewayUrl'] : (is_string($content['site']['payment']['gatewayUrl'] ?? null) ? $content['site']['payment']['gatewayUrl'] : '');
             $checkout = public_checkout_url(
                 (string)($item['paymentUrl'] ?? ''),
