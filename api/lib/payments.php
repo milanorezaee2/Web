@@ -176,6 +176,7 @@ function handle_payment_routes(string $method, string $subPath, array $query): ?
         ]);
         $authority = (string)($response['data']['authority'] ?? '');
         if ((int)($response['data']['code'] ?? 0) !== 100 || $authority === '') {
+            error_log('[zarinpal] request failed: code=' . (int)($response['data']['code'] ?? 0) . ' sandbox=' . zarinpal_setting('ZARINPAL_SANDBOX') . ' network=' . ($response === null ? 'yes' : 'no'));
             return payment_redirect(payment_academy_url($slug, 'failed'));
         }
 
@@ -215,6 +216,7 @@ function handle_payment_routes(string $method, string $subPath, array $query): ?
             'authority' => $authority,
         ]);
         $code = (int)($verify['data']['code'] ?? 0);
+        error_log('[zarinpal] verify: code=' . $code . ' authority=' . substr($authority, 0, 8) . '…');
         if ($code === 100 || $code === 101) {
             $refId = isset($verify['data']['ref_id']) ? (string)$verify['data']['ref_id'] : null;
             payment_set_status($authority, 'paid', $refId);
