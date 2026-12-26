@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/content.php';
 require_once dirname(__DIR__) . '/reservations.php';
+require_once dirname(__DIR__) . '/payments.php';
 require_once dirname(__DIR__) . '/media.php';
 require_once dirname(__DIR__) . '/auth.php';
 
@@ -90,6 +91,12 @@ function handle_admin_routes(string $method, string $subPath, array $query): ?Ro
             }
             return RosieHttpResponse::json(['ok' => true])->withHeader('ETag', '"' . $newEtag . '"');
         }
+    }
+
+    // ── پرداخت‌های زرین‌پال (فقط خواندنی) ─────────────────────
+    if ($subPath === '/admin/payments' && $method === 'GET') {
+        require_admin_or_stop();
+        return RosieHttpResponse::json(['ok' => true, 'payments' => payments_admin_list()]);
     }
 
     // ── لیست رزروها و تأیید دستی پرداخت/دسترسی ──────────────
