@@ -27,6 +27,7 @@ import {
   SlidersHorizontal,
   Layers,
   Users,
+  CreditCard,
 } from "lucide-react";
 import { PortfoliosManager } from "@/components/admin/PortfoliosManager";
 import { OverviewDashboard } from "@/components/admin/OverviewDashboard";
@@ -49,6 +50,7 @@ import { BannersManager } from "@/components/admin/BannersManager";
 import { SocialMediaManager } from "@/components/admin/SocialMediaManager";
 import { MobileAdminNav } from "@/components/admin/MobileAdminNav";
 import { IntakePanel } from "@/components/admin/IntakePanel";
+import { PaymentsPanel } from "@/components/admin/PaymentsPanel";
 import { UsersManager } from "@/components/admin/UsersManager";
 import { HeaderManager } from "@/components/admin/HeaderManager";
 import { FooterManager } from "@/components/admin/FooterManager";
@@ -57,6 +59,7 @@ import type { Localized } from "@/lib/i18n/types";
 type Section =
   | "dashboard"
   | "intake"
+  | "payments"
   | "pages"
   | "portfolios"
   | "education"
@@ -232,6 +235,12 @@ const NAV_GROUPS: NavGroup[] = [
         label: "ورودی‌ها",
         icon: <Inbox className="h-[18px] w-[18px]" />,
         description: "سایت، ورکشاپ و آکادمی — جدا از هم",
+      },
+      {
+        id: "payments",
+        label: "پرداخت‌ها",
+        icon: <CreditCard className="h-[18px] w-[18px]" />,
+        description: "پرداخت‌های زرین‌پال: کاربر، محتوا، مبلغ و وضعیت",
       },
     ],
   },
@@ -849,6 +858,7 @@ export function AdminApp({ loginDisabled = false }: { loginDisabled?: boolean } 
                 <OverviewDashboard data={data} setSection={setSection} />
               )}
               {section === "intake" && <IntakePanel initialStream={intakeStream} />}
+              {section === "payments" && <PaymentsPanel />}
               {section === "pages" && (
                 <PagesManager
                   data={data}

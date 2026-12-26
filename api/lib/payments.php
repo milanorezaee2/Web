@@ -230,3 +230,37 @@ function handle_payment_routes(string $method, string $subPath, array $query): ?
 
     return null;
 }
+
+/**
+ * فهرست همهٔ پرداخت‌های زرین‌پال برای پنل ادمین (فقط خواندنی).
+ * هر ردیف: نام و ایمیل و شناسهٔ کاربر، محتوا و نوع آن، مبلغ به تومان، وضعیت و کد پیگیری.
+ */
+function payments_admin_list(): array
+{
+    $sql = 'SELECT p.authority, p.reservation_id, p.event_slug, p.amount, p.status, p.ref_id,
+                   p.created_at, p.paid_at, r.name, r.email, r.user_id, r.event_type, r.event_title
+            FROM rozie_payments p
+            LEFT JOIN rozie_reservations r ON r.id = p.reservation_id
+            ORDER BY p.created_at DESC';
+    $rows = db()->query($sql)->fetchAll();
+    $out = [];
+    foreach ($rows ?: [] as $row) {
+        $title = json_decode((string)($row['event_title'] ?? ''), true);
+        $out[] = [
+            'authority' => (string)$row['authority'],
+            'reservationId' => (string)$row['reservation_id'],
+            'userId' => $row['user_id'] !== null && $row['user_id'] !== '' ? (string)$row['user_id'] : null,
+            'name' => $row['name'] !== null ? (string)$row['name'] : null,
+            'email' => $row['email'] !== null ? (string)$row['email'] : null,
+            'eventSlug' => (string)$row['event_slug'],
+            'eventType' => $row['event_type'] !== null ? (string)$row['event_type'] : null,
+            'eventTitle' => is_array($title) ? (string)($title['fa'] ?? $title['en'] ?? '') : '',
+            'amountToman' => (int)$row['amount'],
+            'status' => (string)$row['status'],
+            'refId' => $row['ref_id'] !== null ? (string)$row['ref_id'] : null,
+            'createdAt' => (string)$row['created_at'],
+            'paidAt' => $row['paid_at'] !== null ? (string)$row['paid_at'] : null,
+        ];
+    }
+    return $out;
+}

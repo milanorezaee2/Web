@@ -41,3 +41,19 @@ test("merchant id and sandbox flag are read from server settings, not committed 
   const config = read("api/config.php");
   assert.doesNotMatch(config, /ZARINPAL_MERCHANT_ID/);
 });
+
+test("admin payments tab reads the protected payments list (read-only)", () => {
+  const routes = fs.readFileSync("api/lib/routes/admin_routes.php", "utf8");
+  assert.match(routes, /\$subPath === '\/admin\/payments' && \$method === 'GET'/);
+  assert.match(routes, /require_admin_or_stop\(\);\s*return RosieHttpResponse::json\(\['ok' => true, 'payments' => payments_admin_list\(\)\]\)/);
+  const panel = fs.readFileSync("src/components/admin/PaymentsPanel.tsx", "utf8");
+  assert.match(panel, /fetch\("\/api\/admin\/payments"/);
+  assert.doesNotMatch(panel, /method:\s*"(POST|PUT|PATCH|DELETE)"/);
+});
+
+test("payments CSV export is client-side, BOM-prefixed, and guards spreadsheet formulas", () => {
+  const panel = fs.readFileSync("src/components/admin/PaymentsPanel.tsx", "utf8");
+  assert.match(panel, /\\uFEFF/);
+  assert.match(panel, /\[=\+\\-@\\t\\r\]/);
+  assert.match(panel, /type: "text\/csv;charset=utf-8"/);
+});
